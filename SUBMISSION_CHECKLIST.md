@@ -1,7 +1,7 @@
 # Submission checklist
 
 <!-- public-release -->
-Public repository and live demo links are pending verification.
+[GitHub Repository](https://github.com/SRASHTI2004/scamlens-ai) · [Live Demo](https://srashti2004.github.io/scamlens-ai/)
 <!-- /public-release -->
 
 | Item | Status |

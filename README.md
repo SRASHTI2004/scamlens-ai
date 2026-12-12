@@ -7,7 +7,7 @@ known scam patterns, explains each one in plain language and lists safe next ste
 Team **NeuralNova** (Srashti Choudhary, solo, GitHub `SRASHTI2004`). Snow Code 2026, track 3: Cybersecurity & Deepfakes.
 
 <!-- public-release -->
-Public repository and live demo links are pending verification.
+[GitHub Repository](https://github.com/SRASHTI2004/scamlens-ai) · [Live Demo](https://srashti2004.github.io/scamlens-ai/)
 <!-- /public-release -->
 
 > **Prototype.** ScamLens is a decision aid built on transparent rules and tested only on synthetic messages.

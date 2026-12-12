@@ -7,7 +7,7 @@
 **Track** Cybersecurity & Deepfakes, focused on scams and digital-payment safety
 
 <!-- public-release -->
-Public repository and live demo links are pending verification.
+[GitHub Repository](https://github.com/SRASHTI2004/scamlens-ai) · [Live Demo](https://srashti2004.github.io/scamlens-ai/)
 <!-- /public-release -->
 
 ScamLens AI helps Indian digital-payment users assess suspicious texts and links before acting. It checks English, Hindi and Hinglish messages, highlights the phrases that triggered warnings, and offers English or Hindi explanations and safe next steps. Users can rehearse how to respond in an interactive practice simulator. The browser build uses deterministic rules, needs no account or trained model, and never opens submitted links.
