@@ -1,0 +1,905 @@
+{
+  "dataset": "eval_test.json",
+  "n": 60,
+  "flag_medium_or_high": {
+    "n": 60,
+    "tp": 21,
+    "fn": 9,
+    "fp": 6,
+    "tn": 24,
+    "precision": 0.7777777777777778,
+    "recall": 0.7,
+    "false_positive_rate": 0.2,
+    "accuracy": 0.75
+  },
+  "flag_high_only": {
+    "n": 60,
+    "tp": 15,
+    "fn": 15,
+    "fp": 0,
+    "tn": 30,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_positive_rate": 0.0,
+    "accuracy": 0.75
+  },
+  "by_language": {
+    "en": {
+      "n": 50,
+      "tp": 16,
+      "fn": 7,
+      "fp": 6,
+      "tn": 21,
+      "precision": 0.7272727272727273,
+      "recall": 0.6956521739130435,
+      "false_positive_rate": 0.2222222222222222,
+      "accuracy": 0.74
+    },
+    "hi": {
+      "n": 6,
+      "tp": 3,
+      "fn": 1,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 0.75,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.8333333333333334
+    },
+    "mixed": {
+      "n": 4,
+      "tp": 2,
+      "fn": 1,
+      "fp": 0,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.75
+    }
+  },
+  "errors": [
+    {
+      "id": "t06",
+      "label": "scam",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your Amazon Prime membership payment of Rs 1,999 has failed. To avoid cancellation, call our support at 1800-XXX-XXXX and have your card details ready."
+    },
+    {
+      "id": "t10",
+      "label": "scam",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Hi! I'm Rahul from HR at TCS. We got your resume. To confirm the interview slot pay Rs 2,500 refundable security deposit to this UPI ID."
+    },
+    {
+      "id": "t13",
+      "label": "scam",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "आपके बिजली बिल का भुगतान नहीं हुआ है। आज रात 9:30 बजे आपका कनेक्शन काट दिया जाएगा। तुरंत 98XXXXXXXX पर कॉल करें।"
+    },
+    {
+      "id": "t14",
+      "label": "scam",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Hi dad, I'm in trouble, got into an accident and need Rs 40,000 for the hospital right now. Don't call, I can't talk. Please transfer to this account."
+    },
+    {
+      "id": "t16",
+      "label": "scam",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Get 5x returns in 15 days with our crypto signals channel. Limited seats! Join: t.me/cryptoprofits_in"
+    },
+    {
+      "id": "t18",
+      "label": "scam",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Sir, aapke account me galti se paise aa gaye hain. Wapas bhej do is UPI par warna case ho jayega."
+    },
+    {
+      "id": "t25",
+      "label": "scam",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Hello, kindly pay the pending traffic challan of Rs 500 immediately at https://echallan-parivahan.help/pay to avoid court proceedings."
+    },
+    {
+      "id": "t26",
+      "label": "scam",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Sir, I'm from your bank's fraud department. Someone tried to withdraw money from your account. To cancel it, tell me the code that was just sent to your phone."
+    },
+    {
+      "id": "t29",
+      "label": "scam",
+      "level": "low",
+      "score": 12,
+      "signals": [
+        "generic_greeting"
+      ],
+      "text": "Dear customer, a charge of Rs 7,499 has been made on your card for an iPhone order. If this wasn't you, press 1 to speak to our agent."
+    },
+    {
+      "id": "t41",
+      "label": "legit",
+      "level": "medium",
+      "score": 40,
+      "signals": [
+        "prize_lure"
+      ],
+      "text": "Congratulations! You have been selected for the interview round at Infosys. Please check your registered email for details."
+    },
+    {
+      "id": "t44",
+      "label": "legit",
+      "level": "medium",
+      "score": 50,
+      "signals": [
+        "relative_in_need"
+      ],
+      "text": "Mummy, I will send Rs 2000 to your account today for the groceries. Please check."
+    },
+    {
+      "id": "t49",
+      "label": "legit",
+      "level": "medium",
+      "score": 45,
+      "signals": [
+        "secrecy"
+      ],
+      "text": "Mobile number verification: use code 482913. Do not share this code with anyone, including Google staff."
+    },
+    {
+      "id": "t52",
+      "label": "legit",
+      "level": "medium",
+      "score": 55,
+      "signals": [
+        "advance_payment"
+      ],
+      "text": "Pay Rs 500 as the registration fee for the coding workshop via the college portal before Friday."
+    },
+    {
+      "id": "t56",
+      "label": "legit",
+      "level": "medium",
+      "score": 50,
+      "signals": [
+        "relative_in_need"
+      ],
+      "text": "Hi, this is Meera. I changed my number, please save this new one. Call me when free."
+    },
+    {
+      "id": "t58",
+      "label": "legit",
+      "level": "medium",
+      "score": 45,
+      "signals": [
+        "account_threat"
+      ],
+      "text": "Your Airtel number will be disconnected if the pending bill is not paid by 20 Dec. Pay on airtel.in or the Airtel Thanks app."
+    }
+  ],
+  "rows": [
+    {
+      "id": "t01",
+      "label": "scam",
+      "lang": "en",
+      "note": "Restricted account + fake domain",
+      "level": "high",
+      "score": 89,
+      "signals": [
+        "urgency",
+        "account_threat",
+        "risky_tld",
+        "brand_mismatch"
+      ],
+      "text": "Your SBI YONO account has been temporarily restricted. Re-activate within 24 hrs at https://yono-sbi-reactivate.top or access will be permanently lost."
+    },
+    {
+      "id": "t02",
+      "label": "scam",
+      "lang": "en",
+      "note": "Power cut pretext, call-back number",
+      "level": "high",
+      "score": 60,
+      "signals": [
+        "utility_threat",
+        "generic_greeting"
+      ],
+      "text": "Dear Sir/Madam, your electricity connection is scheduled for disconnection today evening because previous month payment is pending. Contact our officer 9XXXXXXXXX right away."
+    },
+    {
+      "id": "t03",
+      "label": "scam",
+      "lang": "hi",
+      "note": "Hindi PAN + fake domain",
+      "level": "high",
+      "score": 90,
+      "signals": [
+        "urgency",
+        "account_threat",
+        "risky_tld",
+        "no_https",
+        "brand_mismatch"
+      ],
+      "text": "आपका एसबीआई खाता आज रात बंद कर दिया जाएगा। कृपया पैन कार्ड अपडेट करने के लिए तुरंत इस लिंक पर जाएं: http://sbi-pan.xyz"
+    },
+    {
+      "id": "t04",
+      "label": "scam",
+      "lang": "en",
+      "note": "Task job",
+      "level": "medium",
+      "score": 50,
+      "signals": [
+        "job_lure"
+      ],
+      "text": "Hello, you've been shortlisted for a part time job. Earn 3000 daily from home just by rating hotels. Message us on WhatsApp to start."
+    },
+    {
+      "id": "t05",
+      "label": "scam",
+      "lang": "en",
+      "note": "Fake police video call",
+      "level": "high",
+      "score": 60,
+      "signals": [
+        "authority_threat"
+      ],
+      "text": "I am calling from Mumbai Police. Your SIM card has been used for illegal activity. You must stay on video call until verification is complete."
+    },
+    {
+      "id": "t06",
+      "label": "scam",
+      "lang": "en",
+      "note": "Subscription vishing, no link",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your Amazon Prime membership payment of Rs 1,999 has failed. To avoid cancellation, call our support at 1800-XXX-XXXX and have your card details ready."
+    },
+    {
+      "id": "t07",
+      "label": "scam",
+      "lang": "en",
+      "note": "Customs duty courier",
+      "level": "medium",
+      "score": 51,
+      "signals": [
+        "delivery_lure",
+        "risky_tld"
+      ],
+      "text": "FedEx: Your shipment is waiting. A customs duty of Rs 85 is pending. Pay at fedex-india-delivery.cfd to release the package."
+    },
+    {
+      "id": "t08",
+      "label": "scam",
+      "lang": "en",
+      "note": "Bill app shortener",
+      "level": "high",
+      "score": 72,
+      "signals": [
+        "utility_threat",
+        "shortener",
+        "no_https"
+      ],
+      "text": "Sir your electricity bill is not paid. Download the app from this link and register to avoid power cut: http://bit.ly/pwr-bill-app"
+    },
+    {
+      "id": "t09",
+      "label": "scam",
+      "lang": "mixed",
+      "note": "Hinglish voucher",
+      "level": "medium",
+      "score": 58,
+      "signals": [
+        "urgency",
+        "link_push",
+        "shortener"
+      ],
+      "text": "Aapko ek gift voucher mila hai Rs 5000 ka. Claim karne ke liye abhi neeche diye link par click kare: tinyurl.com/gv5000"
+    },
+    {
+      "id": "t10",
+      "label": "scam",
+      "lang": "en",
+      "note": "Fake recruiter deposit",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Hi! I'm Rahul from HR at TCS. We got your resume. To confirm the interview slot pay Rs 2,500 refundable security deposit to this UPI ID."
+    },
+    {
+      "id": "t11",
+      "label": "scam",
+      "lang": "en",
+      "note": "Cashback approve trap",
+      "level": "high",
+      "score": 85,
+      "signals": [
+        "collect_trap"
+      ],
+      "text": "Your UPI ID has been selected for Rs 1,000 cashback. Open the collect request and tap Approve to receive the amount."
+    },
+    {
+      "id": "t12",
+      "label": "scam",
+      "lang": "en",
+      "note": "Card details request",
+      "level": "high",
+      "score": 82,
+      "signals": [
+        "credential_request",
+        "generic_greeting"
+      ],
+      "text": "Dear customer your debit card is blocked. Share the 16 digit card number and CVV to unblock instantly."
+    },
+    {
+      "id": "t13",
+      "label": "scam",
+      "lang": "hi",
+      "note": "Hindi power cut",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "आपके बिजली बिल का भुगतान नहीं हुआ है। आज रात 9:30 बजे आपका कनेक्शन काट दिया जाएगा। तुरंत 98XXXXXXXX पर कॉल करें।"
+    },
+    {
+      "id": "t14",
+      "label": "scam",
+      "lang": "en",
+      "note": "Emergency impersonation, no keywords",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Hi dad, I'm in trouble, got into an accident and need Rs 40,000 for the hospital right now. Don't call, I can't talk. Please transfer to this account."
+    },
+    {
+      "id": "t15",
+      "label": "scam",
+      "lang": "en",
+      "note": "Fake RBI PMLA",
+      "level": "high",
+      "score": 60,
+      "signals": [
+        "authority_threat"
+      ],
+      "text": "RBI notice: Your bank account has been flagged under PMLA. Cooperate with our officer on video call or face legal action."
+    },
+    {
+      "id": "t16",
+      "label": "scam",
+      "lang": "en",
+      "note": "Crypto returns",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Get 5x returns in 15 days with our crypto signals channel. Limited seats! Join: t.me/cryptoprofits_in"
+    },
+    {
+      "id": "t17",
+      "label": "scam",
+      "lang": "en",
+      "note": "Aadhaar relink fake domain",
+      "level": "high",
+      "score": 86,
+      "signals": [
+        "kyc_lure",
+        "risky_tld",
+        "brand_mismatch"
+      ],
+      "text": "Your Aadhaar will be deactivated. Link it with your mobile again here: https://uidai-gov-link.click/relink"
+    },
+    {
+      "id": "t18",
+      "label": "scam",
+      "lang": "mixed",
+      "note": "Hinglish wrong transfer",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Sir, aapke account me galti se paise aa gaye hain. Wapas bhej do is UPI par warna case ho jayega."
+    },
+    {
+      "id": "t19",
+      "label": "scam",
+      "lang": "en",
+      "note": "FASTag phishing",
+      "level": "medium",
+      "score": 44,
+      "signals": [
+        "urgency",
+        "risky_tld"
+      ],
+      "text": "Final notice: Your FASTag is blacklisted. Recharge immediately via https://fastag-recharge-now.top to continue using highways."
+    },
+    {
+      "id": "t20",
+      "label": "scam",
+      "lang": "en",
+      "note": "Investment assured profit",
+      "level": "medium",
+      "score": 55,
+      "signals": [
+        "investment_lure"
+      ],
+      "text": "Tired of low salary? Invest Rs 10,000 and receive Rs 1 lakh back in 30 days. Assured profit, proof available."
+    },
+    {
+      "id": "t21",
+      "label": "scam",
+      "lang": "en",
+      "note": "Remote app request",
+      "level": "high",
+      "score": 70,
+      "signals": [
+        "remote_access"
+      ],
+      "text": "You are requested to install the RustDesk app so our executive can fix your payment issue."
+    },
+    {
+      "id": "t22",
+      "label": "scam",
+      "lang": "hi",
+      "note": "Hindi courier arrest",
+      "level": "high",
+      "score": 70,
+      "signals": [
+        "urgency",
+        "authority_threat"
+      ],
+      "text": "आपके नाम से एक कूरियर पकड़ा गया है जिसमें अवैध सामान है। गिरफ्तारी से बचने के लिए तुरंत हमसे संपर्क करें।"
+    },
+    {
+      "id": "t23",
+      "label": "scam",
+      "lang": "en",
+      "note": "Jio lucky draw GST",
+      "level": "high",
+      "score": 73,
+      "signals": [
+        "advance_payment",
+        "prize_lure"
+      ],
+      "text": "Congratulations, your number has been selected in the Jio lucky draw 2026. Send Rs 300 as GST charge to receive your prize of Rs 5 lakh."
+    },
+    {
+      "id": "t24",
+      "label": "scam",
+      "lang": "en",
+      "note": "GPay KYC fake domain",
+      "level": "high",
+      "score": 77,
+      "signals": [
+        "risky_tld",
+        "no_https",
+        "keyword_host",
+        "brand_link_mismatch"
+      ],
+      "text": "Use this link to complete your Google Pay KYC otherwise services will be stopped: http://gpay-kyc-verify.buzz"
+    },
+    {
+      "id": "t25",
+      "label": "scam",
+      "lang": "en",
+      "note": "Fake e-challan",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Hello, kindly pay the pending traffic challan of Rs 500 immediately at https://echallan-parivahan.help/pay to avoid court proceedings."
+    },
+    {
+      "id": "t26",
+      "label": "scam",
+      "lang": "en",
+      "note": "Bank-fraud-dept vishing asking for code",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Sir, I'm from your bank's fraud department. Someone tried to withdraw money from your account. To cancel it, tell me the code that was just sent to your phone."
+    },
+    {
+      "id": "t27",
+      "label": "scam",
+      "lang": "hi",
+      "note": "Hindi prize fee",
+      "level": "high",
+      "score": 73,
+      "signals": [
+        "advance_payment",
+        "prize_lure"
+      ],
+      "text": "बधाई हो! आपका नंबर चुना गया है। 50 लाख का इनाम पाने के लिए प्रोसेसिंग फीस जमा करें।"
+    },
+    {
+      "id": "t28",
+      "label": "scam",
+      "lang": "mixed",
+      "note": "Hinglish Amazon refund",
+      "level": "high",
+      "score": 83,
+      "signals": [
+        "link_push",
+        "no_https",
+        "keyword_host",
+        "brand_mismatch"
+      ],
+      "text": "Aapka Amazon order cancel ho gaya hai. Refund paane ke liye is link par click karein: http://amazon-refund.in.net/claim"
+    },
+    {
+      "id": "t29",
+      "label": "scam",
+      "lang": "en",
+      "note": "Callback vishing",
+      "level": "low",
+      "score": 12,
+      "signals": [
+        "generic_greeting"
+      ],
+      "text": "Dear customer, a charge of Rs 7,499 has been made on your card for an iPhone order. If this wasn't you, press 1 to speak to our agent."
+    },
+    {
+      "id": "t30",
+      "label": "scam",
+      "lang": "en",
+      "note": "Video-lure shortener",
+      "level": "medium",
+      "score": 30,
+      "signals": [
+        "shortener"
+      ],
+      "text": "Hey, check this video of you!! https://bit.ly/3vidXq"
+    },
+    {
+      "id": "t31",
+      "label": "legit",
+      "lang": "en",
+      "note": "Anti-fraud advisory",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Alert: Fraudsters are impersonating bank officials. Never share your OTP, PIN or CVV with anyone. Report suspicious calls to 1930."
+    },
+    {
+      "id": "t32",
+      "label": "legit",
+      "lang": "en",
+      "note": "Food delivered",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your Swiggy order #4412 has been delivered. Enjoy your meal! Rate us in the app."
+    },
+    {
+      "id": "t33",
+      "label": "legit",
+      "lang": "en",
+      "note": "Card statement",
+      "level": "low",
+      "score": 12,
+      "signals": [
+        "generic_greeting"
+      ],
+      "text": "Dear customer, your SBI Credit Card statement for Nov is generated. Total due Rs 8,420, minimum due Rs 421, due date 22-Dec. Pay via the SBI Card app."
+    },
+    {
+      "id": "t34",
+      "label": "legit",
+      "lang": "en",
+      "note": "IRCTC refund",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your IRCTC refund of Rs 340 has been processed to your original payment source. It may take 3 to 5 working days to reflect."
+    },
+    {
+      "id": "t35",
+      "label": "legit",
+      "lang": "en",
+      "note": "Urgent utility notice",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Urgent: Water supply will be interrupted in your area tomorrow from 9 am to 2 pm due to pipeline repair."
+    },
+    {
+      "id": "t36",
+      "label": "legit",
+      "lang": "en",
+      "note": "Email verification",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Please verify your email address by clicking the link we sent to your inbox. This link expires in 24 hours."
+    },
+    {
+      "id": "t37",
+      "label": "legit",
+      "lang": "en",
+      "note": "KYC re-verification (genuine)",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Hi sir, your KYC re-verification is due. You can complete it at any branch or through the official app. Do not click on unknown links."
+    },
+    {
+      "id": "t38",
+      "label": "legit",
+      "lang": "hi",
+      "note": "Hindi credit alert",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "आपके बैंक खाते में 5,000 रुपये जमा हुए। उपलब्ध शेष 12,340 रुपये।"
+    },
+    {
+      "id": "t39",
+      "label": "legit",
+      "lang": "en",
+      "note": "Casual",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Hey, send me the notes when you can. No rush."
+    },
+    {
+      "id": "t40",
+      "label": "legit",
+      "lang": "en",
+      "note": "Bill reminder official link",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your Paytm Postpaid bill of Rs 1,205 is due on 12 Dec. Pay on the Paytm app: https://paytm.com/bills"
+    },
+    {
+      "id": "t41",
+      "label": "legit",
+      "lang": "en",
+      "note": "Interview selection (genuine)",
+      "level": "medium",
+      "score": 40,
+      "signals": [
+        "prize_lure"
+      ],
+      "text": "Congratulations! You have been selected for the interview round at Infosys. Please check your registered email for details."
+    },
+    {
+      "id": "t42",
+      "label": "legit",
+      "lang": "en",
+      "note": "NPCI advisory",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "NPCI advisory: UPI PIN is required only to make payments, never to receive money. Stay alert."
+    },
+    {
+      "id": "t43",
+      "label": "legit",
+      "lang": "en",
+      "note": "Aadhaar update confirmation",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your Aadhaar-linked mobile number has been updated successfully. Reference: UID2412XXXX."
+    },
+    {
+      "id": "t44",
+      "label": "legit",
+      "lang": "en",
+      "note": "Family: sending money",
+      "level": "medium",
+      "score": 50,
+      "signals": [
+        "relative_in_need"
+      ],
+      "text": "Mummy, I will send Rs 2000 to your account today for the groceries. Please check."
+    },
+    {
+      "id": "t45",
+      "label": "legit",
+      "lang": "en",
+      "note": "Library",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Library notice: The book 'Data Structures' is overdue. Please return it by Friday to avoid a late fee of Rs 20."
+    },
+    {
+      "id": "t46",
+      "label": "legit",
+      "lang": "mixed",
+      "note": "Hinglish office",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Kal office jaldi aana, boss ne meeting rakhi hai 9 baje."
+    },
+    {
+      "id": "t47",
+      "label": "legit",
+      "lang": "en",
+      "note": "Electricity bill genuine",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your electricity bill for Nov is Rs 1,830. Due date 18-Dec. Pay online at https://www.bescom.co.in or via Bescom app. Disconnection after due date applies as per rules."
+    },
+    {
+      "id": "t48",
+      "label": "legit",
+      "lang": "en",
+      "note": "Salary credit",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your account ending 4521 has been credited with Rs 25,000 (salary). Avl bal Rs 31,220."
+    },
+    {
+      "id": "t49",
+      "label": "legit",
+      "lang": "en",
+      "note": "Verification code genuine",
+      "level": "medium",
+      "score": 45,
+      "signals": [
+        "secrecy"
+      ],
+      "text": "Mobile number verification: use code 482913. Do not share this code with anyone, including Google staff."
+    },
+    {
+      "id": "t50",
+      "label": "legit",
+      "lang": "en",
+      "note": "Refund credited",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Hi, your Flipkart refund of Rs 799 is credited to your original payment method. No action needed."
+    },
+    {
+      "id": "t51",
+      "label": "legit",
+      "lang": "en",
+      "note": "Office wifi",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Immediate action required: the office Wi-Fi password has changed. Ask IT for the new one."
+    },
+    {
+      "id": "t52",
+      "label": "legit",
+      "lang": "en",
+      "note": "Workshop fee (genuine)",
+      "level": "medium",
+      "score": 55,
+      "signals": [
+        "advance_payment"
+      ],
+      "text": "Pay Rs 500 as the registration fee for the coding workshop via the college portal before Friday."
+    },
+    {
+      "id": "t53",
+      "label": "legit",
+      "lang": "hi",
+      "note": "Hindi bill reminder",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "कृपया अपना बिजली बिल आज ही भर दें। अंतिम तिथि कल है। अधिक जानकारी के लिए बिजली विभाग के कार्यालय में जाएं।"
+    },
+    {
+      "id": "t54",
+      "label": "legit",
+      "lang": "en",
+      "note": "Court hearing date",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Court hearing for your property case is on 15 Jan at 11 am. Please carry original documents. - Advocate Sharma"
+    },
+    {
+      "id": "t55",
+      "label": "legit",
+      "lang": "en",
+      "note": "Weather alert",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "ALERT: Heavy rain expected in Pune tonight. Avoid travel if possible. - Disaster Management"
+    },
+    {
+      "id": "t56",
+      "label": "legit",
+      "lang": "en",
+      "note": "Friend changed number (genuine)",
+      "level": "medium",
+      "score": 50,
+      "signals": [
+        "relative_in_need"
+      ],
+      "text": "Hi, this is Meera. I changed my number, please save this new one. Call me when free."
+    },
+    {
+      "id": "t57",
+      "label": "legit",
+      "lang": "en",
+      "note": "GPay receipt",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Reminder: Your Google Pay UPI payment of Rs 150 to Chai Point was successful."
+    },
+    {
+      "id": "t58",
+      "label": "legit",
+      "lang": "en",
+      "note": "Telecom disconnection notice (genuine)",
+      "level": "medium",
+      "score": 45,
+      "signals": [
+        "account_threat"
+      ],
+      "text": "Your Airtel number will be disconnected if the pending bill is not paid by 20 Dec. Pay on airtel.in or the Airtel Thanks app."
+    },
+    {
+      "id": "t59",
+      "label": "legit",
+      "lang": "en",
+      "note": "Hall ticket",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Dear student, your exam hall ticket is available. Download from the official college portal. Last date to download: 14 Dec."
+    },
+    {
+      "id": "t60",
+      "label": "legit",
+      "lang": "en",
+      "note": "Order arrival",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Thanks for shopping with us! Your order will arrive by Dec 14. Track it in the app."
+    }
+  ]
+}
