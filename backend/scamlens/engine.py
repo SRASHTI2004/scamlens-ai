@@ -10,13 +10,13 @@ The engine never returns a 'safe' verdict. The lowest level is 'low' meaning
 from __future__ import annotations
 
 import json
+import math
 import re
 from functools import lru_cache
 from pathlib import Path
 
 from . import urls as U
 
-ENGINE_VERSION = "0.1.0"
 MAX_CHARS = 5000
 RULES_PATH = Path(__file__).resolve().parents[2] / "shared" / "rules.json"
 _FLAGS = re.I | re.A
@@ -47,6 +47,10 @@ def _compiled() -> dict:
         "neg_inside": re.compile(r["negation_inside"], _FLAGS),
         "url": U.build_url_regex(r),
     }
+
+
+def engine_version() -> str:
+    return load_rules()["version"]
 
 
 def detect_language(text: str) -> str:
@@ -87,10 +91,17 @@ def analyze(text: str) -> dict:
     rules, comp = load_rules(), _compiled()
     flat = re.sub(r"[\r\n\t]", " ", text)  # same length, so offsets stay valid
 
+    # --- links (parsed first: official-link evidence feeds mitigation) ---
+    parsed = [U.analyze_url(u, rules) for u in U.extract_urls(flat, comp["url"])]
+    brands_in_text = U.mentioned_brands(flat, rules)
+
     # --- mitigators ---
     mits = []
     for m, pats in comp["mitigators"]:
-        if any(p.search(flat) for p in pats):
+        if m.get("special") == "official_link":
+            if parsed and brands_in_text and all(any(b in u["official_for"] for b in brands_in_text) for u in parsed):
+                mits.append(m)
+        elif any(p.search(flat) for p in pats):
             mits.append(m)
     mitigation = min(rules["max_mitigation"], 1 - _prod([1 - m["reduction"] for m in mits]))
 
@@ -111,13 +122,11 @@ def analyze(text: str) -> dict:
             w = s["weight"] if s["hard"] else s["weight"] * (1 - mitigation)
             fired.append({
                 "id": s["id"], "category": s["category"], "kind": "text", "hard": s["hard"],
-                "weight": round(w, 3), "base_weight": s["weight"],
+                "weight": w, "base_weight": s["weight"],
                 "label": s["label"], "why": s["why"], "spans": _merge(spans),
             })
 
     # --- links ---
-    parsed = [U.analyze_url(u, rules) for u in U.extract_urls(flat, comp["url"])]
-    brands_in_text = U.mentioned_brands(flat, rules)
     flag_defs = rules["url"]["flags"]
     link_signals: dict[str, dict] = {}
     for u in parsed:
@@ -131,7 +140,7 @@ def analyze(text: str) -> dict:
             cur = link_signals.get(f)
             if cur is None:
                 link_signals[f] = {
-                    "id": f, "category": "link", "kind": "link", "hard": d["hard"], "weight": round(w, 3),
+                    "id": f, "category": "link", "kind": "link", "hard": d["hard"], "weight": w,
                     "base_weight": d["weight"], "label": d["label"], "why": d["why"],
                     "spans": [{"start": u["start"], "end": u["end"]}],
                 }
@@ -141,7 +150,7 @@ def analyze(text: str) -> dict:
 
     # --- score ---
     p = _noisy_or([s["weight"] for s in signals])
-    score = int(round(p * 100))
+    score = int(math.floor(p * 100 + 0.5))  # round half up, identical to the JS engine
     level = "high" if p >= rules["thresholds"]["high"] else "medium" if p >= rules["thresholds"]["medium"] else "low"
 
     lang = detect_language(flat)
@@ -172,7 +181,7 @@ def analyze(text: str) -> dict:
     highlights.sort(key=lambda h: (h["start"], -(h["end"] - h["start"])))
 
     return {
-        "engine": {"name": "scamlens-rules", "version": ENGINE_VERSION, "kind": "deterministic-rules", "location": "server"},
+        "engine": {"name": "scamlens-rules", "version": rules["version"], "kind": "deterministic-rules", "location": "server"},
         "language": lang,
         "risk": {"level": level, "score": score},
         "confidence": confidence,

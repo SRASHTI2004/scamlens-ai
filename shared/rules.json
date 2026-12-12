@@ -1,25 +1,65 @@
 {
-  "version": "0.1.0",
-  "thresholds": { "high": 0.6, "medium": 0.3 },
+  "version": "0.2.1",
+  "thresholds": {
+    "high": 0.6,
+    "medium": 0.3
+  },
   "max_mitigation": 0.6,
   "negation_before": "(do not|don't|dont|never|not to|कभी नहीं)[ ,]+(\\w+[ ,]+){0,3}$",
-  "negation_inside": "(^|\\W)(न|ना|नहीं|मत)\\W",
+  "negation_inside": "(^|[\\s,.;:!?।-])(न|ना|नहीं|मत)(?=[\\s,.;:!?।]|$)",
   "categories": {
-    "urgency": { "en": "Urgency / pressure", "hi": "जल्दबाज़ी का दबाव" },
-    "threat": { "en": "Threat", "hi": "धमकी" },
-    "impersonation": { "en": "Impersonation", "hi": "नकल / पहचान का दिखावा" },
-    "payment": { "en": "Payment manipulation", "hi": "भुगतान में हेरफेर" },
-    "credential": { "en": "Secret request", "hi": "गोपनीय जानकारी की मांग" },
-    "lure": { "en": "Too-good-to-be-true offer", "hi": "लालच / फर्जी ऑफ़र" },
-    "social": { "en": "Social engineering", "hi": "सोशल इंजीनियरिंग" },
-    "device": { "en": "Device takeover", "hi": "फ़ोन पर नियंत्रण" },
-    "link": { "en": "Link", "hi": "लिंक" }
+    "urgency": {
+      "en": "Urgency / pressure",
+      "hi": "जल्दबाज़ी का दबाव"
+    },
+    "threat": {
+      "en": "Threat",
+      "hi": "धमकी"
+    },
+    "impersonation": {
+      "en": "Impersonation",
+      "hi": "नकल / पहचान का दिखावा"
+    },
+    "payment": {
+      "en": "Payment manipulation",
+      "hi": "भुगतान में हेरफेर"
+    },
+    "credential": {
+      "en": "Secret request",
+      "hi": "गोपनीय जानकारी की मांग"
+    },
+    "lure": {
+      "en": "Too-good-to-be-true offer",
+      "hi": "लालच / फर्जी ऑफ़र"
+    },
+    "social": {
+      "en": "Social engineering",
+      "hi": "सोशल इंजीनियरिंग"
+    },
+    "device": {
+      "en": "Device takeover",
+      "hi": "फ़ोन पर नियंत्रण"
+    },
+    "link": {
+      "en": "Link",
+      "hi": "लिंक"
+    }
   },
   "signals": [
     {
-      "id": "urgency", "category": "urgency", "weight": 0.25, "hard": false, "negatable": false,
-      "label": { "en": "Urgency or deadline pressure", "hi": "जल्दी करने का दबाव" },
-      "why": { "en": "Scammers rush you so you act before thinking. Real organisations rarely demand action within minutes.", "hi": "ठग आपको जल्दी में डालते हैं ताकि आप सोचे बिना कदम उठाएं। असली संस्थाएं कुछ मिनटों में कार्रवाई की मांग कम ही करती हैं।" },
+      "id": "urgency",
+      "category": "urgency",
+      "weight": 0.25,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Urgency or deadline pressure",
+        "hi": "जल्दी करने का दबाव"
+      },
+      "why": {
+        "en": "Scammers rush you so you act before thinking. Real organisations rarely demand action within minutes.",
+        "hi": "ठग आपको जल्दी में डालते हैं ताकि आप सोचे बिना कदम उठाएं। असली संस्थाएं कुछ मिनटों में कार्रवाई की मांग कम ही करती हैं।"
+      },
       "patterns": [
         "\\b(urgent(ly)?|immediate(ly)?|right now|asap|act now|last chance|final (notice|warning|reminder)|expires? (today|tonight|soon|in)|today only|hurry)\\b",
         "\\bwithin\\W+(\\d+|one|two)\\W*(hours?|hrs?|minutes?|mins?)\\b",
@@ -28,9 +68,19 @@
       ]
     },
     {
-      "id": "account_threat", "category": "threat", "weight": 0.45, "hard": false, "negatable": false,
-      "label": { "en": "Threat to block or close something", "hi": "खाता/सेवा बंद करने की धमकी" },
-      "why": { "en": "Threatening to block an account, card, SIM or service is a common way to force a quick reaction.", "hi": "खाता, कार्ड, सिम या सेवा बंद करने की धमकी जल्दी प्रतिक्रिया करवाने का आम तरीका है।" },
+      "id": "account_threat",
+      "category": "threat",
+      "weight": 0.45,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Threat to block or close something",
+        "hi": "खाता/सेवा बंद करने की धमकी"
+      },
+      "why": {
+        "en": "Threatening to block an account, card, SIM or service is a common way to force a quick reaction.",
+        "hi": "खाता, कार्ड, सिम या सेवा बंद करने की धमकी जल्दी प्रतिक्रिया करवाने का आम तरीका है।"
+      },
       "patterns": [
         "\\b(account|a/c|card|sim|upi|wallet|number|services?|connection|kyc)\\b.{0,40}\\b(will be|has been|have been|is being|are being|shall be)\\W+(temporarily\\W+)?(block(ed)?|suspend(ed)?|deactivat(ed)?|freez(e|ing)|frozen|closed|terminat(ed)?|disconnect(ed)?|restrict(ed)?|cancel(l?ed)?)\\b",
         "\\b(block(ed)?|suspend(ed)?|deactivat(ed)?|frozen|disconnect(ed)?)\\b.{0,25}\\b(today|tonight|immediately|within)\\b",
@@ -39,9 +89,19 @@
       ]
     },
     {
-      "id": "authority_threat", "category": "threat", "weight": 0.6, "hard": true, "negatable": false,
-      "label": { "en": "Claims of police, court or agency action", "hi": "पुलिस/अदालत/एजेंसी की कार्रवाई का दावा" },
-      "why": { "en": "Fake officials threaten arrest or cases to frighten victims into paying. No agency conducts a 'digital arrest' or settles cases over a call or chat.", "hi": "फर्जी अधिकारी गिरफ्तारी या केस का डर दिखाकर पैसे ऐंठते हैं। कोई एजेंसी कॉल या चैट पर 'डिजिटल अरेस्ट' या केस का निपटारा नहीं करती।" },
+      "id": "authority_threat",
+      "category": "threat",
+      "weight": 0.6,
+      "hard": true,
+      "negatable": false,
+      "label": {
+        "en": "Claims of police, court or agency action",
+        "hi": "पुलिस/अदालत/एजेंसी की कार्रवाई का दावा"
+      },
+      "why": {
+        "en": "Fake officials threaten arrest or cases to frighten victims into paying. No agency conducts a 'digital arrest' or settles cases over a call or chat.",
+        "hi": "फर्जी अधिकारी गिरफ्तारी या केस का डर दिखाकर पैसे ऐंठते हैं। कोई एजेंसी कॉल या चैट पर 'डिजिटल अरेस्ट' या केस का निपटारा नहीं करती।"
+      },
       "patterns": [
         "\\bdigital\\W+arrest\\b",
         "डिजिटल\\W*अरेस्ट",
@@ -53,9 +113,19 @@
       ]
     },
     {
-      "id": "kyc_lure", "category": "impersonation", "weight": 0.45, "hard": false, "negatable": false,
-      "label": { "en": "KYC / PAN / Aadhaar update request", "hi": "केवाईसी / पैन / आधार अपडेट की मांग" },
-      "why": { "en": "'KYC pending' is among the most common scam pretexts. Banks do not ask you to complete KYC through a link in a message.", "hi": "'केवाईसी बाकी है' ठगी का बहुत आम बहाना है। बैंक संदेश में दिए लिंक से केवाईसी पूरी करने को नहीं कहते।" },
+      "id": "kyc_lure",
+      "category": "impersonation",
+      "weight": 0.45,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "KYC / PAN / Aadhaar update request",
+        "hi": "केवाईसी / पैन / आधार अपडेट की मांग"
+      },
+      "why": {
+        "en": "'KYC pending' is among the most common scam pretexts. Banks do not ask you to complete KYC through a link in a message.",
+        "hi": "'केवाईसी बाकी है' ठगी का बहुत आम बहाना है। बैंक संदेश में दिए लिंक से केवाईसी पूरी करने को नहीं कहते।"
+      },
       "patterns": [
         "\\b(update|updating|verify|complete|re-?do|renew|link)\\W+(your\\W+|the\\W+)?(e-?)?kyc\\b",
         "\\bkyc\\W+(is\\W+|has\\W+|was\\W+)?(expired|expires|pending|incomplete|not (updated|verified)|suspended|required|mandatory)\\b",
@@ -65,22 +135,43 @@
       ]
     },
     {
-      "id": "credential_request", "category": "credential", "weight": 0.8, "hard": true, "negatable": true,
-      "label": { "en": "Asks you to share an OTP, PIN or password", "hi": "ओटीपी, पिन या पासवर्ड मांगा जा रहा है" },
-      "why": { "en": "No bank, UPI app or government body will ever ask you for your OTP, UPI PIN, CVV or password.", "hi": "कोई बैंक, यूपीआई ऐप या सरकारी विभाग आपसे ओटीपी, यूपीआई पिन, सीवीवी या पासवर्ड कभी नहीं मांगता।" },
+      "id": "credential_request",
+      "category": "credential",
+      "weight": 0.8,
+      "hard": true,
+      "negatable": true,
+      "label": {
+        "en": "Asks you to share an OTP, PIN or password",
+        "hi": "ओटीपी, पिन या पासवर्ड मांगा जा रहा है"
+      },
+      "why": {
+        "en": "No bank, UPI app or government body will ever ask you for your OTP, UPI PIN, CVV or password.",
+        "hi": "कोई बैंक, यूपीआई ऐप या सरकारी विभाग आपसे ओटीपी, यूपीआई पिन, सीवीवी या पासवर्ड कभी नहीं मांगता।"
+      },
       "patterns": [
         "\\b(share|send|tell|give|enter|provide|confirm|submit|forward|read out|reply with)\\b\\W+(\\w+\\W+){0,4}?(otp|pin|cvv|cvc|password|passcode|mpin|card number|net ?banking|login details)\\b",
         "\\b(otp|pin|cvv|password|passcode|mpin)\\b\\W+(\\w+\\W+){0,3}?(share|send|tell|give|read out)\\b",
         "\\b(otp|pin|cvv|password)\\W+(bata|batao|bhej|bhejo|share kar|dena)\\b",
         "\\b(bata|batao|bhej|bhejo|share kar)\\w*\\W+(\\w+\\W+){0,3}?(otp|pin|cvv|password)\\b",
         "(ओटीपी|पिन|सीवीवी|पासवर्ड).{0,20}(बताएं|बताओ|बताइए|भेजें|भेजो|साझा|शेयर|दें|दो)",
-        "(बताएं|बताओ|बताइए|भेजें|भेजो|साझा|शेयर|दें).{0,20}(ओटीपी|पिन|सीवीवी|पासवर्ड)"
+        "(बताएं|बताओ|बताइए|भेजें|भेजो|साझा|शेयर|दें).{0,20}(ओटीपी|पिन|सीवीवी|पासवर्ड)",
+        "\\b(tell|read|share|give|send)\\W+(\\w+\\W+){0,3}?(code|digits)\\b.{0,40}\\b(sent|received|message|sms|phone)\\b"
       ]
     },
     {
-      "id": "collect_trap", "category": "payment", "weight": 0.85, "hard": true, "negatable": false,
-      "label": { "en": "UPI 'receive money' trap", "hi": "यूपीआई 'पैसे पाने' का जाल" },
-      "why": { "en": "You never need to enter a UPI PIN, approve a request or scan a QR code to RECEIVE money. These steps only send money out of your account.", "hi": "पैसे पाने के लिए यूपीआई पिन डालने, रिक्वेस्ट मंज़ूर करने या क्यूआर स्कैन करने की ज़रूरत नहीं होती। ये कदम आपके खाते से पैसे भेजते हैं।" },
+      "id": "collect_trap",
+      "category": "payment",
+      "weight": 0.85,
+      "hard": true,
+      "negatable": false,
+      "label": {
+        "en": "UPI 'receive money' trap",
+        "hi": "यूपीआई 'पैसे पाने' का जाल"
+      },
+      "why": {
+        "en": "You never need to enter a UPI PIN, approve a request or scan a QR code to RECEIVE money. These steps only send money out of your account.",
+        "hi": "पैसे पाने के लिए यूपीआई पिन डालने, रिक्वेस्ट मंज़ूर करने या क्यूआर स्कैन करने की ज़रूरत नहीं होती। ये कदम आपके खाते से पैसे भेजते हैं।"
+      },
       "patterns": [
         "\\b(enter|put|type|use|apply)\\b\\W+(\\w+\\W+){0,3}?\\bpin\\b\\W+(\\w+\\W+){0,2}?(to|for)\\W+(\\w+\\W+){0,2}?(receive|get|claim|credit|refund|cashback|accept)\\b",
         "\\b(to|for)\\W+(receive|get|claim|collect)\\W+(\\w+\\W+){0,3}?(money|payment|refund|cashback|prize|amount|reward)\\b.{0,60}\\b(pin|approve|accept|collect request|scan)\\b",
@@ -92,30 +183,60 @@
       ]
     },
     {
-      "id": "advance_payment", "category": "payment", "weight": 0.55, "hard": false, "negatable": false,
-      "label": { "en": "Asks for a fee before giving something", "hi": "कुछ देने से पहले शुल्क मांगा जा रहा है" },
-      "why": { "en": "Genuine prizes, parcels and loans do not need an advance 'processing', 'customs' or 'registration' fee paid by UPI.", "hi": "असली इनाम, पार्सल या लोन के लिए यूपीआई से अग्रिम 'प्रोसेसिंग', 'कस्टम' या 'रजिस्ट्रेशन' शुल्क नहीं लगता।" },
+      "id": "advance_payment",
+      "category": "payment",
+      "weight": 0.55,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Asks for a fee before giving something",
+        "hi": "कुछ देने से पहले शुल्क मांगा जा रहा है"
+      },
+      "why": {
+        "en": "Genuine prizes, parcels and loans do not need an advance 'processing', 'customs' or 'registration' fee paid by UPI.",
+        "hi": "असली इनाम, पार्सल या लोन के लिए यूपीआई से अग्रिम 'प्रोसेसिंग', 'कस्टम' या 'रजिस्ट्रेशन' शुल्क नहीं लगता।"
+      },
       "patterns": [
         "\\b(pay|send|deposit|transfer|remit)\\b\\W+(\\w+\\W+){0,2}?(rs\\.?|inr|₹)?\\s?\\d[\\d,]*\\W+(\\w+\\W+){0,2}?(as|for|towards)\\W+(\\w+\\W+){0,2}?(registration|processing|verification|clearance|customs|delivery|redelivery|refundable|security|token|insurance|release|activation|gst|tax)\\b",
-        "\\b(registration|processing|clearance|customs|redelivery|release|activation|insurance) (fee|fees|charges?|deposit)\\b",
+        "\\b(registration|processing|clearance|customs|redelivery|release|activation|insurance|security) (fee|fees|charges?|deposit)\\b",
         "(पंजीकरण शुल्क|प्रोसेसिंग फीस|प्रोसेसिंग शुल्क|क्लीयरेंस शुल्क|सिक्योरिटी डिपॉजिट)"
       ]
     },
     {
-      "id": "prize_lure", "category": "lure", "weight": 0.4, "hard": false, "negatable": false,
-      "label": { "en": "Unexpected prize or reward", "hi": "अनचाहा इनाम या रिवॉर्ड" },
-      "why": { "en": "Unexpected prizes, lotteries and reward points are bait. You cannot win a draw you did not enter.", "hi": "अनचाहे इनाम, लॉटरी और रिवॉर्ड पॉइंट्स लालच हैं। जिस ड्रॉ में आपने भाग नहीं लिया, उसे आप जीत नहीं सकते।" },
+      "id": "prize_lure",
+      "category": "lure",
+      "weight": 0.4,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Unexpected prize or reward",
+        "hi": "अनचाहा इनाम या रिवॉर्ड"
+      },
+      "why": {
+        "en": "Unexpected prizes, lotteries and reward points are bait. You cannot win a draw you did not enter.",
+        "hi": "अनचाहे इनाम, लॉटरी और रिवॉर्ड पॉइंट्स लालच हैं। जिस ड्रॉ में आपने भाग नहीं लिया, उसे आप जीत नहीं सकते।"
+      },
       "patterns": [
         "\\b(you (have |'ve )?won|you are (the )?(lucky )?winner|lucky draw|lottery|jackpot|free (gift|iphone|recharge|laptop)|claim your (prize|reward|gift)|reward points?\\W+(\\w+\\W+){0,4}(expire|redeem))\\b",
-        "\\bcongratulations\\b.{0,60}\\b(won|selected|winner|prize|reward|gift)\\b",
+        "\\bcongratulations\\b.{0,60}\\b(won|winner|prize|reward|gift)\\b",
         "(लॉटरी|बधाई हो|जीत लिया|जीते हैं|मुफ्त (गिफ्ट|रिचार्ज)|इनाम जीत)",
         "\\binam\\b"
       ]
     },
     {
-      "id": "job_lure", "category": "lure", "weight": 0.5, "hard": false, "negatable": false,
-      "label": { "en": "Easy-money job offer", "hi": "आसान कमाई का जॉब ऑफ़र" },
-      "why": { "en": "Unsolicited work-from-home or 'task' jobs that promise daily pay are a common route to advance-fee and investment scams.", "hi": "बिना मांगे आए घर बैठे कमाई या 'टास्क' वाले जॉब, अग्रिम शुल्क और निवेश ठगी का आम रास्ता हैं।" },
+      "id": "job_lure",
+      "category": "lure",
+      "weight": 0.5,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Easy-money job offer",
+        "hi": "आसान कमाई का जॉब ऑफ़र"
+      },
+      "why": {
+        "en": "Unsolicited work-from-home or 'task' jobs that promise daily pay are a common route to advance-fee and investment scams.",
+        "hi": "बिना मांगे आए घर बैठे कमाई या 'टास्क' वाले जॉब, अग्रिम शुल्क और निवेश ठगी का आम रास्ता हैं।"
+      },
       "patterns": [
         "\\b(work from home|part[- ]?time job|online job|data entry job)\\b",
         "\\bearn\\W+(upto\\W+|up to\\W+)?(rs\\.?|inr|₹)?\\s?\\d[\\d,]*\\W+(per|a|every|each)\\W+(day|daily|hour|week)\\b",
@@ -124,20 +245,40 @@
       ]
     },
     {
-      "id": "secrecy", "category": "social", "weight": 0.45, "hard": false, "negatable": false,
-      "label": { "en": "Asks you to keep it secret", "hi": "इसे गुप्त रखने को कहा जा रहा है" },
-      "why": { "en": "Isolating you from family and your bank stops you from getting a second opinion.", "hi": "परिवार और बैंक से बात छिपाने को कहना इसलिए होता है कि आप किसी से सलाह न ले सकें।" },
+      "id": "secrecy",
+      "category": "social",
+      "weight": 0.45,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Asks you to keep it secret",
+        "hi": "इसे गुप्त रखने को कहा जा रहा है"
+      },
+      "why": {
+        "en": "Isolating you from family and your bank stops you from getting a second opinion.",
+        "hi": "परिवार और बैंक से बात छिपाने को कहना इसलिए होता है कि आप किसी से सलाह न ले सकें।"
+      },
       "patterns": [
-        "\\b(do not|don't|dont|never)\\W+(tell|inform|disclose|share (this|it))\\W+(\\w+\\W+){0,2}(anyone|anybody|family|bank|others)\\b",
+        "\\b(do not|don't|dont|never)\\W+(tell|inform|disclose)\\W+(\\w+\\W+){0,2}(anyone|anybody|family|bank|others)\\b",
         "\\bkeep (this|it) (confidential|secret|private)\\b",
         "(किसी को (न|ना|नहीं|मत) (बताएं|बताना|बताओ|बताइए)|गोपनीय रखें)",
         "\\bkisi ko (mat|na|nahi) (batana|batao|bataye|bataiye)\\b"
       ]
     },
     {
-      "id": "remote_access", "category": "device", "weight": 0.7, "hard": true, "negatable": false,
-      "label": { "en": "Asks you to install a remote-access app", "hi": "रिमोट-एक्सेस ऐप इंस्टॉल करने को कहा जा रहा है" },
-      "why": { "en": "Apps like AnyDesk or TeamViewer let a stranger see and control your phone, including your payment apps.", "hi": "AnyDesk या TeamViewer जैसे ऐप से अजनबी आपका फ़ोन और पेमेंट ऐप देख व चला सकता है।" },
+      "id": "remote_access",
+      "category": "device",
+      "weight": 0.7,
+      "hard": true,
+      "negatable": false,
+      "label": {
+        "en": "Asks you to install a remote-access app",
+        "hi": "रिमोट-एक्सेस ऐप इंस्टॉल करने को कहा जा रहा है"
+      },
+      "why": {
+        "en": "Apps like AnyDesk or TeamViewer let a stranger see and control your phone, including your payment apps.",
+        "hi": "AnyDesk या TeamViewer जैसे ऐप से अजनबी आपका फ़ोन और पेमेंट ऐप देख व चला सकता है।"
+      },
       "patterns": [
         "\\b(anydesk|teamviewer|quick ?support|rustdesk|airdroid|alpemix)\\b",
         "\\b(screen ?shar(e|ing)|remote (access|support|control))\\b.{0,40}\\b(install|download|app|start|code)\\b",
@@ -145,18 +286,38 @@
       ]
     },
     {
-      "id": "apk_install", "category": "device", "weight": 0.65, "hard": true, "negatable": false,
-      "label": { "en": "Asks you to install an app file (APK)", "hi": "APK ऐप फ़ाइल इंस्टॉल करने को कहा जा रहा है" },
-      "why": { "en": "Banks and government services do not send APK files by message. Such files can read your SMS and steal OTPs.", "hi": "बैंक और सरकारी सेवाएं संदेश में APK फ़ाइल नहीं भेजतीं। ऐसी फ़ाइलें आपके एसएमएस पढ़कर ओटीपी चुरा सकती हैं।" },
+      "id": "apk_install",
+      "category": "device",
+      "weight": 0.65,
+      "hard": true,
+      "negatable": false,
+      "label": {
+        "en": "Asks you to install an app file (APK)",
+        "hi": "APK ऐप फ़ाइल इंस्टॉल करने को कहा जा रहा है"
+      },
+      "why": {
+        "en": "Banks and government services do not send APK files by message. Such files can read your SMS and steal OTPs.",
+        "hi": "बैंक और सरकारी सेवाएं संदेश में APK फ़ाइल नहीं भेजतीं। ऐसी फ़ाइलें आपके एसएमएस पढ़कर ओटीपी चुरा सकती हैं।"
+      },
       "patterns": [
         "\\b\\w+\\.apk\\b",
         "\\b(install|download)\\W+(\\w+\\W+){0,3}(apk|app)\\b.{0,50}\\b(kyc|reward|claim|refund)\\b"
       ]
     },
     {
-      "id": "delivery_lure", "category": "impersonation", "weight": 0.35, "hard": false, "negatable": false,
-      "label": { "en": "Parcel or delivery problem", "hi": "पार्सल या डिलीवरी की समस्या" },
-      "why": { "en": "Fake 'parcel on hold' or 'address incomplete' messages are used to push you to a fee page or fake link.", "hi": "फर्जी 'पार्सल रुका है' या 'पता अधूरा है' संदेश आपको शुल्क या नकली लिंक तक ले जाने के लिए होते हैं।" },
+      "id": "delivery_lure",
+      "category": "impersonation",
+      "weight": 0.35,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Parcel or delivery problem",
+        "hi": "पार्सल या डिलीवरी की समस्या"
+      },
+      "why": {
+        "en": "Fake 'parcel on hold' or 'address incomplete' messages are used to push you to a fee page or fake link.",
+        "hi": "फर्जी 'पार्सल रुका है' या 'पता अधूरा है' संदेश आपको शुल्क या नकली लिंक तक ले जाने के लिए होते हैं।"
+      },
       "patterns": [
         "\\b(package|parcel|courier|shipment|consignment|delivery)\\b.{0,60}\\b(held|on hold|stuck|failed|incomplete|unable to deliver|undelivered|address (is )?(incomplete|invalid|not found)|redeliver\\w*|reschedul\\w*|customs|returned)\\b",
         "(पार्सल|कूरियर).{0,40}(रुका|अटका|रोक|पता|कस्टम)",
@@ -164,39 +325,138 @@
       ]
     },
     {
-      "id": "utility_threat", "category": "threat", "weight": 0.55, "hard": false, "negatable": false,
-      "label": { "en": "Utility disconnection threat", "hi": "बिजली/गैस कटने की धमकी" },
-      "why": { "en": "'Your power will be cut tonight' messages push you to call a number or install an app. Check your bill on the official provider app or site.", "hi": "'आज रात बिजली कट जाएगी' जैसे संदेश आपको नंबर पर कॉल या ऐप इंस्टॉल करने को उकसाते हैं। बिल आधिकारिक ऐप या साइट पर जांचें।" },
+      "id": "utility_threat",
+      "category": "threat",
+      "weight": 0.55,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Utility disconnection threat",
+        "hi": "बिजली/गैस कटने की धमकी"
+      },
+      "why": {
+        "en": "'Your power will be cut tonight' messages push you to call a number or install an app. Check your bill on the official provider app or site.",
+        "hi": "'आज रात बिजली कट जाएगी' जैसे संदेश आपको नंबर पर कॉल या ऐप इंस्टॉल करने को उकसाते हैं। बिल आधिकारिक ऐप या साइट पर जांचें।"
+      },
       "patterns": [
         "\\b(electricity|power|bijli|gas|water)\\b.{0,50}\\b(disconnect\\w*|cut( off)?|will be (cut|stopped))\\b",
-        "(बिजली).{0,40}(कट|बंद|कनेक्शन)"
+        "(बिजली).{0,90}(काट|कट|बंद)"
       ]
     },
     {
-      "id": "relative_in_need", "category": "impersonation", "weight": 0.5, "hard": false, "negatable": false,
-      "label": { "en": "'New number' message from a relative", "hi": "रिश्तेदार का 'नया नंबर' संदेश" },
-      "why": { "en": "Scammers pretend to be a family member on a new number and ask for urgent money. Call the person on their old number to check.", "hi": "ठग नए नंबर से रिश्तेदार बनकर तुरंत पैसे मांगते हैं। पुराने नंबर पर फ़ोन करके पुष्टि करें।" },
+      "id": "relative_in_need",
+      "category": "impersonation",
+      "weight": 0.25,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "'New number' message from a relative",
+        "hi": "रिश्तेदार का 'नया नंबर' संदेश"
+      },
+      "why": {
+        "en": "Scammers pretend to be a family member on a new number and ask for urgent money. Call the person on their old number to check.",
+        "hi": "ठग नए नंबर से रिश्तेदार बनकर तुरंत पैसे मांगते हैं। पुराने नंबर पर फ़ोन करके पुष्टि करें।"
+      },
       "patterns": [
         "\\b(this is my new number|my new number|lost my phone|phone (is )?(broken|damaged|not working)|changed my number)\\b",
-        "\\b(mum|mom|mummy|dad|papa|bhaiya|didi)\\b.{0,80}\\b(new number|send (me )?(money|rs|₹)|urgent(ly)? need)\\b",
+        "\\b(mum|mom|mummy|dad|papa|bhaiya|didi)\\b.{0,80}\\b(new number|send me (money|rs|₹)|urgent(ly)? need)\\b",
         "(मेरा नया नंबर|नया नंबर है|फोन (टूट|खराब) गया)",
         "\\bmera naya number\\b"
       ]
     },
     {
-      "id": "misdirected_payment", "category": "social", "weight": 0.5, "hard": false, "negatable": false,
-      "label": { "en": "'Sent by mistake, please return' request", "hi": "'गलती से भेज दिया, लौटा दें' का अनुरोध" },
-      "why": { "en": "Scammers claim a wrong transfer and ask you to send money back. Do not return it yourself. Ask your bank to reverse it.", "hi": "ठग गलत ट्रांसफर का बहाना बनाकर पैसे लौटाने को कहते हैं। खुद पैसे न लौटाएं, बैंक से रिवर्सल करवाएं।" },
+      "id": "urgent_money_ask",
+      "category": "social",
+      "weight": 0.45,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Urgent request for money",
+        "hi": "तुरंत पैसे भेजने का अनुरोध"
+      },
+      "why": {
+        "en": "An emergency plus a money request, especially from a new or unusual contact, is the core of impersonation scams. Confirm by calling the person on a number you already know.",
+        "hi": "आपातकाल और पैसे की मांग, खासकर नए या अजीब संपर्क से, प्रतिरूपण ठगी का मूल है। पहले से जाने हुए नंबर पर कॉल करके पुष्टि करें।"
+      },
       "patterns": [
-        "\\b(sent|transferred|paid|credited)\\b.{0,40}\\b(by mistake|mistakenly|accidentally|wrongly|wrong (number|account))\\b",
-        "\\b(return|refund|send back)\\b.{0,20}\\b(it|the money|the amount|my money)\\b.{0,40}\\b(upi|account|number)\\b",
-        "(गलती से).{0,40}(भेज|ट्रांसफर)"
+        "\\b(need|send|transfer)\\W+(\\w+\\W+){0,2}(rs\\.?|₹)\\s?\\d[\\d,]*\\b.{0,60}\\b(urgent(ly)?|right now|immediately|hospital|emergency|accident)\\b",
+        "\\b(accident|hospital|emergency|in trouble)\\b.{0,80}\\b(need|send|transfer)\\W+(\\w+\\W+){0,2}(rs\\.?|₹)\\s?\\d"
       ]
     },
     {
-      "id": "loan_lure", "category": "lure", "weight": 0.5, "hard": false, "negatable": false,
-      "label": { "en": "Instant loan with fees up front", "hi": "तुरंत लोन, पहले शुल्क" },
-      "why": { "en": "Loans that are 'approved' without checks but need a fee first are a classic advance-fee scam.", "hi": "बिना जांच 'मंजूर' लोन जिसमें पहले शुल्क मांगा जाए, अग्रिम-शुल्क ठगी का पुराना तरीका है।" },
+      "id": "fine_pretext",
+      "category": "threat",
+      "weight": 0.35,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Pending traffic fine or challan",
+        "hi": "बकाया ट्रैफ़िक चालान"
+      },
+      "why": {
+        "en": "Fake e-challan messages push you to a payment link. Check challans only on the official government portal that you type in yourself.",
+        "hi": "फर्जी ई-चालान संदेश आपको भुगतान लिंक पर ले जाते हैं। चालान सिर्फ खुद टाइप किए आधिकारिक सरकारी पोर्टल पर देखें।"
+      },
+      "patterns": [
+        "\\b(e-?challan|traffic (fine|challan)|challan)\\b.{0,60}\\b(pay|pending|overdue|court)\\b",
+        "\\bparivahan\\b"
+      ]
+    },
+    {
+      "id": "callback_lure",
+      "category": "social",
+      "weight": 0.4,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Pushes you to call or press a key to reach an 'agent'",
+        "hi": "'एजेंट' से बात करने के लिए कॉल या कोई कुंजी दबाने को कहा जा रहा है"
+      },
+      "why": {
+        "en": "Unexpected charge alerts that tell you to call a number in the message lead to fake support agents. Use the number printed on your card or in the official app.",
+        "hi": "अनचाहे चार्ज अलर्ट में दिए नंबर पर कॉल कराकर नकली सपोर्ट एजेंट से जोड़ा जाता है। कार्ड पर छपा या आधिकारिक ऐप का नंबर इस्तेमाल करें।"
+      },
+      "patterns": [
+        "\\bpress\\W+\\d\\W+to\\W+(speak|talk|connect|cancel)\\b",
+        "\\b(call|contact|dial)\\W+(our\\W+|the\\W+)?(support|helpline|agent|officer|executive|customer care)\\b.{0,60}\\b(card|account|details|cvv)\\b"
+      ]
+    },
+    {
+      "id": "misdirected_payment",
+      "category": "social",
+      "weight": 0.5,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "'Sent by mistake, please return' request",
+        "hi": "'गलती से भेज दिया, लौटा दें' का अनुरोध"
+      },
+      "why": {
+        "en": "Scammers claim a wrong transfer and ask you to send money back. Do not return it yourself. Ask your bank to reverse it.",
+        "hi": "ठग गलत ट्रांसफर का बहाना बनाकर पैसे लौटाने को कहते हैं। खुद पैसे न लौटाएं, बैंक से रिवर्सल करवाएं।"
+      },
+      "patterns": [
+        "\\b(sent|transferred|paid|credited)\\b.{0,40}\\b(by mistake|mistakenly|accidentally|wrongly|wrong (number|account))\\b",
+        "\\b(return|refund|send back)\\b.{0,20}\\b(it|the money|the amount|my money)\\b.{0,40}\\b(upi|account|number)\\b",
+        "(गलती से).{0,40}(भेज|ट्रांसफर)",
+        "\\bgalti se\\b.{0,40}\\b(paise|payment|amount|rupay\\w*)\\b",
+        "\\bwapas\\W+(bhej|bhejo|kar)\\b"
+      ]
+    },
+    {
+      "id": "loan_lure",
+      "category": "lure",
+      "weight": 0.5,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Instant loan with fees up front",
+        "hi": "तुरंत लोन, पहले शुल्क"
+      },
+      "why": {
+        "en": "Loans that are 'approved' without checks but need a fee first are a classic advance-fee scam.",
+        "hi": "बिना जांच 'मंजूर' लोन जिसमें पहले शुल्क मांगा जाए, अग्रिम-शुल्क ठगी का पुराना तरीका है।"
+      },
       "patterns": [
         "\\b(instant|pre-?approved|quick)\\W+(personal\\W+)?loan\\b.{0,60}\\b(no (documents?|cibil|collateral)|without|zero)\\b",
         "\\bloan\\b.{0,40}\\b(approved|sanctioned)\\b.{0,60}\\b(processing fee|insurance|pay first|advance)\\b",
@@ -204,21 +464,42 @@
       ]
     },
     {
-      "id": "investment_lure", "category": "lure", "weight": 0.55, "hard": false, "negatable": false,
-      "label": { "en": "Guaranteed returns", "hi": "गारंटीड रिटर्न" },
-      "why": { "en": "No legitimate investment can guarantee returns or double your money. This is the pattern of investment scams.", "hi": "कोई वैध निवेश रिटर्न की गारंटी या पैसा दोगुना नहीं करता। यह निवेश ठगी का पैटर्न है।" },
+      "id": "investment_lure",
+      "category": "lure",
+      "weight": 0.55,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Guaranteed returns",
+        "hi": "गारंटीड रिटर्न"
+      },
+      "why": {
+        "en": "No legitimate investment can guarantee returns or double your money. This is the pattern of investment scams.",
+        "hi": "कोई वैध निवेश रिटर्न की गारंटी या पैसा दोगुना नहीं करता। यह निवेश ठगी का पैटर्न है।"
+      },
       "patterns": [
         "\\b(guaranteed|assured|fixed|risk[- ]?free)\\W+(daily\\W+|monthly\\W+)?(returns?|profit|income)\\b",
         "\\b(double|triple|10x|2x)\\W+(your\\W+)?(money|investment|capital)\\b",
         "\\b(vip|premium)\\W+(stock|trading|crypto|tips?)\\W+(group|tips?|channel)\\b",
         "\\bdaily profit\\b",
-        "(गारंटीड रिटर्न|पैसा दोगुना|पैसे दोगुने)"
+        "(गारंटीड रिटर्न|पैसा दोगुना|पैसे दोगुने)",
+        "\\b\\d{1,2}x\\W+returns?\\b"
       ]
     },
     {
-      "id": "generic_verify", "category": "impersonation", "weight": 0.3, "hard": false, "negatable": false,
-      "label": { "en": "Asks you to verify account details", "hi": "खाते की जानकारी सत्यापित करने को कहा जा रहा है" },
-      "why": { "en": "Requests to 'verify' your details through a message are a typical phishing opener.", "hi": "संदेश के जरिए जानकारी 'सत्यापित' करने की मांग फ़िशिंग की आम शुरुआत है।" },
+      "id": "generic_verify",
+      "category": "impersonation",
+      "weight": 0.3,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Asks you to verify account details",
+        "hi": "खाते की जानकारी सत्यापित करने को कहा जा रहा है"
+      },
+      "why": {
+        "en": "Requests to 'verify' your details through a message are a typical phishing opener.",
+        "hi": "संदेश के जरिए जानकारी 'सत्यापित' करने की मांग फ़िशिंग की आम शुरुआत है।"
+      },
       "patterns": [
         "\\bverify (your )?(account|details|identity|bank|card|pan|aadhaar|information)\\b",
         "\\b(login|log in|sign in)\\b.{0,20}\\b(to avoid|to continue|to prevent|immediately)\\b",
@@ -226,9 +507,19 @@
       ]
     },
     {
-      "id": "link_push", "category": "social", "weight": 0.2, "hard": false, "negatable": false,
-      "label": { "en": "Pushes you to tap a link", "hi": "लिंक पर क्लिक करने को कहा जा रहा है" },
-      "why": { "en": "Being told to tap a link to fix a problem is how most phishing works.", "hi": "समस्या ठीक करने के लिए लिंक दबाने को कहना फ़िशिंग का आम तरीका है।" },
+      "id": "link_push",
+      "category": "social",
+      "weight": 0.2,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Pushes you to tap a link",
+        "hi": "लिंक पर क्लिक करने को कहा जा रहा है"
+      },
+      "why": {
+        "en": "Being told to tap a link to fix a problem is how most phishing works.",
+        "hi": "समस्या ठीक करने के लिए लिंक दबाने को कहना फ़िशिंग का आम तरीका है।"
+      },
       "patterns": [
         "\\b(click|tap|open|visit)\\W+(on\\W+)?(the\\W+|this\\W+)?(link|url|below|here)\\b",
         "\\b(login|log in) (at|here|via)\\b",
@@ -237,9 +528,19 @@
       ]
     },
     {
-      "id": "generic_greeting", "category": "impersonation", "weight": 0.12, "hard": false, "negatable": false,
-      "label": { "en": "Generic greeting", "hi": "सामान्य संबोधन" },
-      "why": { "en": "Mass messages often use 'Dear customer' instead of your name. This is weak evidence on its own.", "hi": "थोक संदेशों में अक्सर आपके नाम की जगह 'प्रिय ग्राहक' होता है। अकेले यह कमज़ोर संकेत है।" },
+      "id": "generic_greeting",
+      "category": "impersonation",
+      "weight": 0.12,
+      "hard": false,
+      "negatable": false,
+      "label": {
+        "en": "Generic greeting",
+        "hi": "सामान्य संबोधन"
+      },
+      "why": {
+        "en": "Mass messages often use 'Dear customer' instead of your name. This is weak evidence on its own.",
+        "hi": "थोक संदेशों में अक्सर आपके नाम की जगह 'प्रिय ग्राहक' होता है। अकेले यह कमज़ोर संकेत है।"
+      },
       "patterns": [
         "\\bdear\\W+(customer|user|valued|account holder|sir|madam)\\b",
         "प्रिय (ग्राहक|उपभोक्ता|उपयोगकर्ता)"
@@ -248,26 +549,47 @@
   ],
   "mitigators": [
     {
-      "id": "txn_alert", "reduction": 0.5,
-      "label": { "en": "Looks like a routine transaction notice", "hi": "सामान्य लेन-देन सूचना जैसा दिखता है" },
-      "why": { "en": "Plain debit/credit notices with reference details are common and informational. Scammers can imitate them, so this only lowers weak signals.", "hi": "संदर्भ विवरण वाली सादी डेबिट/क्रेडिट सूचनाएं आम हैं। ठग इनकी नकल भी कर सकते हैं, इसलिए यह सिर्फ कमज़ोर संकेतों को घटाता है।" },
+      "id": "txn_alert",
+      "reduction": 0.5,
+      "label": {
+        "en": "Looks like a routine transaction notice",
+        "hi": "सामान्य लेन-देन सूचना जैसा दिखता है"
+      },
+      "why": {
+        "en": "Plain debit/credit notices with reference details are common and informational. Scammers can imitate them, so this only lowers weak signals.",
+        "hi": "संदर्भ विवरण वाली सादी डेबिट/क्रेडिट सूचनाएं आम हैं। ठग इनकी नकल भी कर सकते हैं, इसलिए यह सिर्फ कमज़ोर संकेतों को घटाता है।"
+      },
       "patterns": [
         "\\b(debited|credited)\\b.{0,40}(rs\\.?|inr|₹)\\W*\\d[\\d,.]*.{0,120}\\b(a/c|acct|account|avl|available|bal(ance)?|upi ref|utr|ref(erence)? no)\\b"
       ]
     },
     {
-      "id": "otp_notice", "reduction": 0.5,
-      "label": { "en": "Looks like a one-time-code notice", "hi": "ओटीपी सूचना जैसा दिखता है" },
-      "why": { "en": "A message that only delivers a code you just requested is normal. Never pass that code to anyone.", "hi": "सिर्फ वही कोड देने वाला संदेश सामान्य है जो आपने मंगाया हो। उसे किसी को न बताएं।" },
+      "id": "otp_notice",
+      "reduction": 0.5,
+      "label": {
+        "en": "Looks like a one-time-code notice",
+        "hi": "ओटीपी सूचना जैसा दिखता है"
+      },
+      "why": {
+        "en": "A message that only delivers a code you just requested is normal. Never pass that code to anyone.",
+        "hi": "सिर्फ वही कोड देने वाला संदेश सामान्य है जो आपने मंगाया हो। उसे किसी को न बताएं।"
+      },
       "patterns": [
         "\\b\\d{4,8}\\W+(is|as)\\W+(your|the)\\W+(otp|one[- ]time password|verification code|login code)\\b",
         "\\b(otp|one[- ]time password|verification code)\\W+(is|:)\\W*\\d{4,8}\\b"
       ]
     },
     {
-      "id": "safe_guidance", "reduction": 0.35,
-      "label": { "en": "Contains safety guidance", "hi": "सुरक्षा सलाह शामिल है" },
-      "why": { "en": "Warnings such as 'never share your OTP' or pointing you to your branch or 1930 are typical of genuine notices. Scammers can copy them, so this only lowers weak signals.", "hi": "'ओटीपी न बताएं' या शाखा/1930 पर जाने जैसी सलाह असली सूचनाओं में आम है। ठग इसकी नकल भी कर सकते हैं, इसलिए यह सिर्फ कमज़ोर संकेतों को घटाता है।" },
+      "id": "safe_guidance",
+      "reduction": 0.35,
+      "label": {
+        "en": "Contains safety guidance",
+        "hi": "सुरक्षा सलाह शामिल है"
+      },
+      "why": {
+        "en": "Warnings such as 'never share your OTP' or pointing you to your branch or 1930 are typical of genuine notices. Scammers can copy them, so this only lowers weak signals.",
+        "hi": "'ओटीपी न बताएं' या शाखा/1930 पर जाने जैसी सलाह असली सूचनाओं में आम है। ठग इसकी नकल भी कर सकते हैं, इसलिए यह सिर्फ कमज़ोर संकेतों को घटाता है।"
+      },
       "patterns": [
         "\\b(do not|never|don't)\\W+share\\W+(\\w+\\W+){0,3}(otp|pin|password|cvv)\\b",
         "\\bnever asks? (you )?for\\b",
@@ -275,48 +597,455 @@
         "\\b(visit|contact)\\W+(your\\W+)?(nearest|home)\\W+branch\\b",
         "(ओटीपी|पिन|पासवर्ड).{0,25}(किसी (से|को) (साझा|शेयर)? ?(न|ना|नहीं|मत)|साझा न|शेयर न)"
       ]
+    },
+    {
+      "id": "official_link",
+      "reduction": 0.35,
+      "special": "official_link",
+      "patterns": [],
+      "label": {
+        "en": "Link points to a known official domain of the named brand",
+        "hi": "लिंक नामित ब्रांड के ज्ञात आधिकारिक डोमेन पर है"
+      },
+      "why": {
+        "en": "All links are on domains we know belong to the brand mentioned. This does not prove the message is genuine, since senders can be spoofed, so it only lowers weak signals.",
+        "hi": "सभी लिंक उन डोमेन पर हैं जो उल्लेखित ब्रांड के ज्ञात हैं। इससे संदेश असली साबित नहीं होता क्योंकि प्रेषक की नकल हो सकती है, इसलिए यह सिर्फ कमज़ोर संकेत घटाता है।"
+      }
     }
   ],
   "url": {
-    "bare_tlds": ["com","in","net","org","co","info","xyz","top","click","buzz","icu","cfd","sbs","live","site","online","shop","support","loan","work","rest","monster","cyou","vip","link","me","ly","gl","app","gov","tk","ml","ga","cf","gq","page","store","life","today","bank"],
-    "shorteners": ["bit.ly","tinyurl.com","t.co","goo.gl","is.gd","cutt.ly","rb.gy","shorturl.at","tiny.cc","ow.ly","rebrand.ly","bitly.com","t.ly","s.id"],
-    "risky_tlds": ["xyz","top","click","buzz","icu","cfd","sbs","site","online","support","loan","work","rest","monster","cyou","vip","tk","ml","ga","cf","gq","shop","life","today"],
-    "keywords": ["verify","kyc","update","secure","login","refund","reward","claim","bonus","offer","prize","unblock","suspend","support"],
-    "second_level_markers": ["co","com","org","gov","net","ac","nic","edu"],
+    "bare_tlds": [
+      "com",
+      "in",
+      "net",
+      "org",
+      "co",
+      "info",
+      "xyz",
+      "top",
+      "click",
+      "buzz",
+      "icu",
+      "cfd",
+      "sbs",
+      "live",
+      "site",
+      "online",
+      "shop",
+      "support",
+      "loan",
+      "work",
+      "rest",
+      "monster",
+      "cyou",
+      "vip",
+      "link",
+      "me",
+      "ly",
+      "gl",
+      "app",
+      "gov",
+      "tk",
+      "ml",
+      "ga",
+      "cf",
+      "gq",
+      "page",
+      "store",
+      "life",
+      "today",
+      "bank"
+    ],
+    "shorteners": [
+      "bit.ly",
+      "tinyurl.com",
+      "t.co",
+      "goo.gl",
+      "is.gd",
+      "cutt.ly",
+      "rb.gy",
+      "shorturl.at",
+      "tiny.cc",
+      "ow.ly",
+      "rebrand.ly",
+      "bitly.com",
+      "t.ly",
+      "s.id"
+    ],
+    "risky_tlds": [
+      "xyz",
+      "top",
+      "click",
+      "buzz",
+      "icu",
+      "cfd",
+      "sbs",
+      "site",
+      "online",
+      "support",
+      "loan",
+      "work",
+      "rest",
+      "monster",
+      "cyou",
+      "vip",
+      "tk",
+      "ml",
+      "ga",
+      "cf",
+      "gq",
+      "shop",
+      "life",
+      "today"
+    ],
+    "keywords": [
+      "verify",
+      "kyc",
+      "update",
+      "secure",
+      "login",
+      "refund",
+      "reward",
+      "claim",
+      "bonus",
+      "offer",
+      "prize",
+      "unblock",
+      "suspend",
+      "support"
+    ],
+    "second_level_markers": [
+      "co",
+      "com",
+      "org",
+      "gov",
+      "net",
+      "ac",
+      "nic",
+      "edu"
+    ],
     "brands": {
-      "sbi": { "names": ["sbi","state bank"], "official": ["sbi.co.in","onlinesbi.sbi","sbi.bank.in","sbicard.com","sbilife.co.in"] },
-      "hdfc": { "names": ["hdfc"], "official": ["hdfcbank.com","hdfc.com","hdfcbank.net","hdfcsec.com","hdfclife.com"] },
-      "icici": { "names": ["icici"], "official": ["icicibank.com","icicidirect.com","icicilombard.com","iciciprulife.com"] },
-      "axis": { "names": ["axis bank"], "official": ["axisbank.com"] },
-      "pnb": { "names": ["pnb","punjab national bank"], "official": ["pnbindia.in","netpnb.com"] },
-      "kotak": { "names": ["kotak"], "official": ["kotak.com"] },
-      "paytm": { "names": ["paytm"], "official": ["paytm.com","paytmbank.com"] },
-      "phonepe": { "names": ["phonepe"], "official": ["phonepe.com"] },
-      "npci": { "names": ["npci"], "official": ["npci.org.in"] },
-      "rbi": { "names": ["rbi","reserve bank"], "official": ["rbi.org.in"] },
-      "irctc": { "names": ["irctc"], "official": ["irctc.co.in","irctc.com"] },
-      "amazon": { "names": ["amazon"], "official": ["amazon.in","amazon.com"] },
-      "flipkart": { "names": ["flipkart"], "official": ["flipkart.com"] },
-      "uidai": { "names": ["uidai","aadhaar","aadhar"], "official": ["uidai.gov.in"] },
-      "incometax": { "names": ["income tax"], "official": ["incometax.gov.in","incometaxindia.gov.in"] },
-      "indiapost": { "names": ["india post"], "official": ["indiapost.gov.in"] },
-      "jio": { "names": ["jio"], "official": ["jio.com"] },
-      "airtel": { "names": ["airtel"], "official": ["airtel.in"] },
-      "googlepay": { "names": ["google pay","gpay"], "official": ["pay.google.com","google.com"] }
+      "sbi": {
+        "names": [
+          "sbi",
+          "state bank"
+        ],
+        "official": [
+          "sbi.co.in",
+          "onlinesbi.sbi",
+          "sbi.bank.in",
+          "sbicard.com",
+          "sbilife.co.in"
+        ]
+      },
+      "hdfc": {
+        "names": [
+          "hdfc"
+        ],
+        "official": [
+          "hdfcbank.com",
+          "hdfc.com",
+          "hdfcbank.net",
+          "hdfcsec.com",
+          "hdfclife.com"
+        ]
+      },
+      "icici": {
+        "names": [
+          "icici"
+        ],
+        "official": [
+          "icicibank.com",
+          "icicidirect.com",
+          "icicilombard.com",
+          "iciciprulife.com"
+        ]
+      },
+      "axis": {
+        "names": [
+          "axis bank"
+        ],
+        "official": [
+          "axisbank.com"
+        ]
+      },
+      "pnb": {
+        "names": [
+          "pnb",
+          "punjab national bank"
+        ],
+        "official": [
+          "pnbindia.in",
+          "netpnb.com"
+        ]
+      },
+      "kotak": {
+        "names": [
+          "kotak"
+        ],
+        "official": [
+          "kotak.com"
+        ]
+      },
+      "paytm": {
+        "names": [
+          "paytm"
+        ],
+        "official": [
+          "paytm.com",
+          "paytmbank.com"
+        ]
+      },
+      "phonepe": {
+        "names": [
+          "phonepe"
+        ],
+        "official": [
+          "phonepe.com"
+        ]
+      },
+      "npci": {
+        "names": [
+          "npci"
+        ],
+        "official": [
+          "npci.org.in"
+        ]
+      },
+      "rbi": {
+        "names": [
+          "rbi",
+          "reserve bank"
+        ],
+        "official": [
+          "rbi.org.in"
+        ]
+      },
+      "irctc": {
+        "names": [
+          "irctc"
+        ],
+        "official": [
+          "irctc.co.in",
+          "irctc.com"
+        ]
+      },
+      "amazon": {
+        "names": [
+          "amazon"
+        ],
+        "official": [
+          "amazon.in",
+          "amazon.com"
+        ]
+      },
+      "flipkart": {
+        "names": [
+          "flipkart"
+        ],
+        "official": [
+          "flipkart.com"
+        ]
+      },
+      "uidai": {
+        "names": [
+          "uidai",
+          "aadhaar",
+          "aadhar"
+        ],
+        "official": [
+          "uidai.gov.in"
+        ]
+      },
+      "incometax": {
+        "names": [
+          "income tax"
+        ],
+        "official": [
+          "incometax.gov.in",
+          "incometaxindia.gov.in"
+        ]
+      },
+      "indiapost": {
+        "names": [
+          "india post"
+        ],
+        "official": [
+          "indiapost.gov.in"
+        ]
+      },
+      "jio": {
+        "names": [
+          "jio"
+        ],
+        "official": [
+          "jio.com"
+        ]
+      },
+      "airtel": {
+        "names": [
+          "airtel"
+        ],
+        "official": [
+          "airtel.in"
+        ]
+      },
+      "googlepay": {
+        "names": [
+          "google pay",
+          "gpay"
+        ],
+        "official": [
+          "pay.google.com",
+          "google.com"
+        ]
+      }
     },
     "flags": {
-      "ip_host": { "weight": 0.6, "hard": true, "label": { "en": "Link uses a raw IP address", "hi": "लिंक में सीधा आईपी पता है" }, "why": { "en": "Legitimate services use domain names. A raw IP address hides who runs the site.", "hi": "वैध सेवाएं डोमेन नाम इस्तेमाल करती हैं। सीधा आईपी पता साइट चलाने वाले को छिपाता है।" } },
-      "shortener": { "weight": 0.3, "hard": false, "label": { "en": "Shortened link hides the destination", "hi": "छोटा लिंक असली पता छिपाता है" }, "why": { "en": "You cannot see where a shortened link leads without opening it.", "hi": "छोटा लिंक खोले बिना पता नहीं चलता कि वह कहां ले जाएगा।" } },
-      "punycode": { "weight": 0.5, "hard": true, "label": { "en": "Link uses look-alike characters", "hi": "लिंक में मिलते-जुलते अक्षर हैं" }, "why": { "en": "Non-standard characters can imitate a real brand's web address.", "hi": "असामान्य अक्षर किसी असली ब्रांड के पते की नकल कर सकते हैं।" } },
-      "risky_tld": { "weight": 0.25, "hard": false, "label": { "en": "Uncommon domain ending often used in scams", "hi": "ठगी में अक्सर इस्तेमाल होने वाला असामान्य डोमेन अंत" }, "why": { "en": "Some cheap domain endings are used heavily for throwaway scam sites. Many honest sites use them too, so this is weak evidence.", "hi": "कुछ सस्ते डोमेन अंत अस्थायी ठग साइटों में खूब इस्तेमाल होते हैं। कई ईमानदार साइटें भी इन्हें लेती हैं, इसलिए यह कमज़ोर संकेत है।" } },
-      "at_sign": { "weight": 0.5, "hard": true, "label": { "en": "Link contains '@' before the real host", "hi": "लिंक में असली होस्ट से पहले '@' है" }, "why": { "en": "Text before '@' is ignored by browsers and is used to disguise the real destination.", "hi": "'@' से पहले का हिस्सा ब्राउज़र अनदेखा करता है और असली पता छिपाने में इस्तेमाल होता है।" } },
-      "many_hyphens": { "weight": 0.25, "hard": false, "label": { "en": "Many hyphens in the domain", "hi": "डोमेन में कई हाइफ़न" }, "why": { "en": "Long hyphenated names such as 'bank-kyc-update-now' are typical of fake sites.", "hi": "'bank-kyc-update-now' जैसे लंबे हाइफ़न वाले नाम नकली साइटों में आम हैं।" } },
-      "deep_subdomain": { "weight": 0.25, "hard": false, "label": { "en": "Many sub-domain levels", "hi": "कई उप-डोमेन स्तर" }, "why": { "en": "Fake sites bury a brand name in a sub-domain, for example brand.example.xyz. The real owner is the last part.", "hi": "नकली साइटें ब्रांड का नाम उप-डोमेन में छिपाती हैं, जैसे brand.example.xyz। असली मालिक अंतिम हिस्सा होता है।" } },
-      "no_https": { "weight": 0.12, "hard": false, "label": { "en": "Link is not encrypted (http)", "hi": "लिंक एन्क्रिप्टेड नहीं है (http)" }, "why": { "en": "Modern banks and payment pages use https. Missing https is weak evidence on its own.", "hi": "आधुनिक बैंक और पेमेंट पेज https इस्तेमाल करते हैं। अकेले इसका न होना कमज़ोर संकेत है।" } },
-      "keyword_host": { "weight": 0.3, "hard": false, "label": { "en": "Action words in the domain (verify, kyc, refund...)", "hi": "डोमेन में क्रिया शब्द (verify, kyc, refund...)" }, "why": { "en": "Phishing domains often include words like verify, kyc or refund to look official.", "hi": "फ़िशिंग डोमेन अक्सर आधिकारिक दिखने को verify, kyc या refund जैसे शब्द रखते हैं।" } },
-      "long_url": { "weight": 0.08, "hard": false, "label": { "en": "Very long link", "hi": "बहुत लंबा लिंक" }, "why": { "en": "Very long links can hide the important part of the address.", "hi": "बहुत लंबे लिंक पते का ज़रूरी हिस्सा छिपा सकते हैं।" } },
-      "brand_mismatch": { "weight": 0.65, "hard": true, "label": { "en": "Domain imitates a known brand", "hi": "डोमेन किसी जाने-माने ब्रांड की नकल करता है" }, "why": { "en": "The domain contains or closely resembles a brand name but is not one of that brand's known official domains.", "hi": "डोमेन में किसी ब्रांड का नाम है या उससे मिलता-जुलता है, पर वह उस ब्रांड का ज्ञात आधिकारिक डोमेन नहीं है।" } },
-      "brand_link_mismatch": { "weight": 0.5, "hard": true, "label": { "en": "Message names a brand but the link goes elsewhere", "hi": "संदेश में ब्रांड का नाम है पर लिंक कहीं और जाता है" }, "why": { "en": "The text mentions a known brand, yet the link is not on that brand's official domains (or hides its destination).", "hi": "संदेश में जाने-माने ब्रांड का नाम है, पर लिंक उसके आधिकारिक डोमेन पर नहीं है (या मंज़िल छिपी है)।" } }
+      "ip_host": {
+        "weight": 0.6,
+        "hard": true,
+        "label": {
+          "en": "Link uses a raw IP address",
+          "hi": "लिंक में सीधा आईपी पता है"
+        },
+        "why": {
+          "en": "Legitimate services use domain names. A raw IP address hides who runs the site.",
+          "hi": "वैध सेवाएं डोमेन नाम इस्तेमाल करती हैं। सीधा आईपी पता साइट चलाने वाले को छिपाता है।"
+        }
+      },
+      "shortener": {
+        "weight": 0.3,
+        "hard": false,
+        "label": {
+          "en": "Shortened link hides the destination",
+          "hi": "छोटा लिंक असली पता छिपाता है"
+        },
+        "why": {
+          "en": "You cannot see where a shortened link leads without opening it.",
+          "hi": "छोटा लिंक खोले बिना पता नहीं चलता कि वह कहां ले जाएगा।"
+        }
+      },
+      "punycode": {
+        "weight": 0.5,
+        "hard": true,
+        "label": {
+          "en": "Link uses look-alike characters",
+          "hi": "लिंक में मिलते-जुलते अक्षर हैं"
+        },
+        "why": {
+          "en": "Non-standard characters can imitate a real brand's web address.",
+          "hi": "असामान्य अक्षर किसी असली ब्रांड के पते की नकल कर सकते हैं।"
+        }
+      },
+      "risky_tld": {
+        "weight": 0.25,
+        "hard": false,
+        "label": {
+          "en": "Uncommon domain ending often used in scams",
+          "hi": "ठगी में अक्सर इस्तेमाल होने वाला असामान्य डोमेन अंत"
+        },
+        "why": {
+          "en": "Some cheap domain endings are used heavily for throwaway scam sites. Many honest sites use them too, so this is weak evidence.",
+          "hi": "कुछ सस्ते डोमेन अंत अस्थायी ठग साइटों में खूब इस्तेमाल होते हैं। कई ईमानदार साइटें भी इन्हें लेती हैं, इसलिए यह कमज़ोर संकेत है।"
+        }
+      },
+      "at_sign": {
+        "weight": 0.5,
+        "hard": true,
+        "label": {
+          "en": "Link contains '@' before the real host",
+          "hi": "लिंक में असली होस्ट से पहले '@' है"
+        },
+        "why": {
+          "en": "Text before '@' is ignored by browsers and is used to disguise the real destination.",
+          "hi": "'@' से पहले का हिस्सा ब्राउज़र अनदेखा करता है और असली पता छिपाने में इस्तेमाल होता है।"
+        }
+      },
+      "many_hyphens": {
+        "weight": 0.25,
+        "hard": false,
+        "label": {
+          "en": "Many hyphens in the domain",
+          "hi": "डोमेन में कई हाइफ़न"
+        },
+        "why": {
+          "en": "Long hyphenated names such as 'bank-kyc-update-now' are typical of fake sites.",
+          "hi": "'bank-kyc-update-now' जैसे लंबे हाइफ़न वाले नाम नकली साइटों में आम हैं।"
+        }
+      },
+      "deep_subdomain": {
+        "weight": 0.25,
+        "hard": false,
+        "label": {
+          "en": "Many sub-domain levels",
+          "hi": "कई उप-डोमेन स्तर"
+        },
+        "why": {
+          "en": "Fake sites bury a brand name in a sub-domain, for example brand.example.xyz. The real owner is the last part.",
+          "hi": "नकली साइटें ब्रांड का नाम उप-डोमेन में छिपाती हैं, जैसे brand.example.xyz। असली मालिक अंतिम हिस्सा होता है।"
+        }
+      },
+      "no_https": {
+        "weight": 0.12,
+        "hard": false,
+        "label": {
+          "en": "Link is not encrypted (http)",
+          "hi": "लिंक एन्क्रिप्टेड नहीं है (http)"
+        },
+        "why": {
+          "en": "Modern banks and payment pages use https. Missing https is weak evidence on its own.",
+          "hi": "आधुनिक बैंक और पेमेंट पेज https इस्तेमाल करते हैं। अकेले इसका न होना कमज़ोर संकेत है।"
+        }
+      },
+      "keyword_host": {
+        "weight": 0.3,
+        "hard": false,
+        "label": {
+          "en": "Action words in the domain (verify, kyc, refund...)",
+          "hi": "डोमेन में क्रिया शब्द (verify, kyc, refund...)"
+        },
+        "why": {
+          "en": "Phishing domains often include words like verify, kyc or refund to look official.",
+          "hi": "फ़िशिंग डोमेन अक्सर आधिकारिक दिखने को verify, kyc या refund जैसे शब्द रखते हैं।"
+        }
+      },
+      "long_url": {
+        "weight": 0.08,
+        "hard": false,
+        "label": {
+          "en": "Very long link",
+          "hi": "बहुत लंबा लिंक"
+        },
+        "why": {
+          "en": "Very long links can hide the important part of the address.",
+          "hi": "बहुत लंबे लिंक पते का ज़रूरी हिस्सा छिपा सकते हैं।"
+        }
+      },
+      "brand_mismatch": {
+        "weight": 0.65,
+        "hard": true,
+        "label": {
+          "en": "Domain imitates a known brand",
+          "hi": "डोमेन किसी जाने-माने ब्रांड की नकल करता है"
+        },
+        "why": {
+          "en": "The domain contains or closely resembles a brand name but is not one of that brand's known official domains.",
+          "hi": "डोमेन में किसी ब्रांड का नाम है या उससे मिलता-जुलता है, पर वह उस ब्रांड का ज्ञात आधिकारिक डोमेन नहीं है।"
+        }
+      },
+      "brand_link_mismatch": {
+        "weight": 0.5,
+        "hard": true,
+        "label": {
+          "en": "Message names a brand but the link goes elsewhere",
+          "hi": "संदेश में ब्रांड का नाम है पर लिंक कहीं और जाता है"
+        },
+        "why": {
+          "en": "The text mentions a known brand, yet the link is not on that brand's official domains (or hides its destination).",
+          "hi": "संदेश में जाने-माने ब्रांड का नाम है, पर लिंक उसके आधिकारिक डोमेन पर नहीं है (या मंज़िल छिपी है)।"
+        }
+      }
     }
   }
 }

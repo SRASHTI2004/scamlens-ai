@@ -212,10 +212,11 @@
       "lang": "en",
       "note": "Relative new number",
       "level": "high",
-      "score": 62,
+      "score": 69,
       "signals": [
         "urgency",
-        "relative_in_need"
+        "relative_in_need",
+        "urgent_money_ask"
       ],
       "text": "Hi mum, this is my new number, my phone is broken. Please send Rs 15,000 urgently to this account, will explain later."
     },
@@ -225,7 +226,7 @@
       "lang": "mixed",
       "note": "Hinglish relative",
       "level": "high",
-      "score": 79,
+      "score": 69,
       "signals": [
         "urgency",
         "secrecy",
@@ -472,10 +473,8 @@
       "lang": "en",
       "note": "OTP login",
       "level": "low",
-      "score": 18,
-      "signals": [
-        "secrecy"
-      ],
+      "score": 0,
+      "signals": [],
       "text": "123456 is your OTP for login to Flipkart. Valid for 10 minutes. Do not share this OTP with anyone."
     },
     {

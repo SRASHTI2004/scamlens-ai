@@ -1,0 +1,573 @@
+{
+  "dataset": "eval_test2.json",
+  "n": 40,
+  "flag_medium_or_high": {
+    "n": 40,
+    "tp": 18,
+    "fn": 2,
+    "fp": 1,
+    "tn": 19,
+    "precision": 0.9473684210526315,
+    "recall": 0.9,
+    "false_positive_rate": 0.05,
+    "accuracy": 0.925
+  },
+  "flag_high_only": {
+    "n": 40,
+    "tp": 11,
+    "fn": 9,
+    "fp": 0,
+    "tn": 20,
+    "precision": 1.0,
+    "recall": 0.55,
+    "false_positive_rate": 0.0,
+    "accuracy": 0.775
+  },
+  "by_language": {
+    "en": {
+      "n": 33,
+      "tp": 15,
+      "fn": 1,
+      "fp": 1,
+      "tn": 16,
+      "precision": 0.9375,
+      "recall": 0.9375,
+      "false_positive_rate": 0.058823529411764705,
+      "accuracy": 0.9393939393939394
+    },
+    "hi": {
+      "n": 4,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "accuracy": 1.0
+    },
+    "mixed": {
+      "n": 3,
+      "tp": 1,
+      "fn": 1,
+      "fp": 0,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.6666666666666666
+    }
+  },
+  "errors": [
+    {
+      "id": "u09",
+      "label": "scam",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Aapka electricity connection aaj raat kat jayega. Turant is number par call karein aur bill update karein."
+    },
+    {
+      "id": "u15",
+      "label": "scam",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "risky_tld"
+      ],
+      "text": "Verify your Instagram account to avoid permanent ban: instagram-verification.top/login"
+    },
+    {
+      "id": "v16",
+      "label": "legit",
+      "level": "medium",
+      "score": 40,
+      "signals": [
+        "prize_lure"
+      ],
+      "text": "You have won the first prize in the college debate competition! Prize distribution tomorrow at 3 pm in the auditorium."
+    }
+  ],
+  "rows": [
+    {
+      "id": "u01",
+      "label": "scam",
+      "lang": "en",
+      "note": "Fake dispute link",
+      "level": "high",
+      "score": 77,
+      "signals": [
+        "generic_greeting",
+        "risky_tld",
+        "brand_mismatch"
+      ],
+      "text": "Dear user, Rs 9,800 debited from your account via UPI. If not done by you, click https://hdfc-dispute-center.top/raise to block the transaction now."
+    },
+    {
+      "id": "u02",
+      "label": "scam",
+      "lang": "en",
+      "note": "Wallet KYC fake domain",
+      "level": "high",
+      "score": 93,
+      "signals": [
+        "urgency",
+        "account_threat",
+        "risky_tld",
+        "no_https",
+        "keyword_host",
+        "brand_mismatch"
+      ],
+      "text": "Sir, your Paytm KYC will expire tonight. Please update through this link otherwise wallet balance will be frozen: http://paytm-kyc-center.cyou"
+    },
+    {
+      "id": "u03",
+      "label": "scam",
+      "lang": "hi",
+      "note": "Hindi cyber cell arrest",
+      "level": "high",
+      "score": 70,
+      "signals": [
+        "urgency",
+        "authority_threat"
+      ],
+      "text": "आपका आधार नंबर कई अवैध गतिविधियों में पाया गया है। साइबर सेल आपको जल्द गिरफ्तार करेगा। बचने के लिए तुरंत बात करें।"
+    },
+    {
+      "id": "u04",
+      "label": "scam",
+      "lang": "en",
+      "note": "Hourly task job",
+      "level": "medium",
+      "score": 50,
+      "signals": [
+        "job_lure"
+      ],
+      "text": "Earn Rs 800 per hour doing simple online tasks. Limited slots. Contact our manager on Telegram to get started."
+    },
+    {
+      "id": "u05",
+      "label": "scam",
+      "lang": "en",
+      "note": "Contraband parcel robocall",
+      "level": "medium",
+      "score": 40,
+      "signals": [
+        "callback_lure"
+      ],
+      "text": "We have received a parcel in your name from abroad containing contraband. Press 9 to connect to the customs officer."
+    },
+    {
+      "id": "u06",
+      "label": "scam",
+      "lang": "en",
+      "note": "Consumer number + OTP",
+      "level": "high",
+      "score": 80,
+      "signals": [
+        "credential_request"
+      ],
+      "text": "Your electricity subscription lapsed. Last bill unpaid. Share the consumer number and OTP with our executive to restore."
+    },
+    {
+      "id": "u07",
+      "label": "scam",
+      "lang": "en",
+      "note": "Marketplace buyer collect trap",
+      "level": "high",
+      "score": 97,
+      "signals": [
+        "credential_request",
+        "collect_trap"
+      ],
+      "text": "Hi, I'm interested in buying your sofa listed on OLX. I'll send a collect request of Rs 1 to verify. Approve it and enter your PIN to receive advance."
+    },
+    {
+      "id": "u08",
+      "label": "scam",
+      "lang": "en",
+      "note": "Survey iPhone",
+      "level": "medium",
+      "score": 55,
+      "signals": [
+        "prize_lure",
+        "risky_tld"
+      ],
+      "text": "Win a free iPhone 16! Take this 2-minute survey and claim your reward today: https://survey-rewards-india.click"
+    },
+    {
+      "id": "u09",
+      "label": "scam",
+      "lang": "mixed",
+      "note": "Hinglish power cut",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Aapka electricity connection aaj raat kat jayega. Turant is number par call karein aur bill update karein."
+    },
+    {
+      "id": "u10",
+      "label": "scam",
+      "lang": "en",
+      "note": "Reward points APK",
+      "level": "high",
+      "score": 93,
+      "signals": [
+        "urgency",
+        "apk_install",
+        "generic_greeting",
+        "no_https",
+        "brand_mismatch"
+      ],
+      "text": "Dear Customer, your credit card reward points worth Rs 4,200 will expire today. Redeem now using our app: http://sbi-rewardz.apk-download.in/app.apk"
+    },
+    {
+      "id": "u11",
+      "label": "scam",
+      "lang": "en",
+      "note": "Hospital money ask",
+      "level": "medium",
+      "score": 59,
+      "signals": [
+        "urgency",
+        "urgent_money_ask"
+      ],
+      "text": "Please transfer Rs 25,000 for the hospital bill urgently, I will return tomorrow. Do not call, my phone is in repair."
+    },
+    {
+      "id": "u12",
+      "label": "scam",
+      "lang": "en",
+      "note": "Brand as subdomain",
+      "level": "high",
+      "score": 86,
+      "signals": [
+        "risky_tld",
+        "deep_subdomain",
+        "keyword_host",
+        "brand_mismatch"
+      ],
+      "text": "Your account has unusual activity. Visit https://www.sbi.co.in.secure-login.xyz to review."
+    },
+    {
+      "id": "u13",
+      "label": "scam",
+      "lang": "hi",
+      "note": "Hindi card details",
+      "level": "high",
+      "score": 80,
+      "signals": [
+        "credential_request"
+      ],
+      "text": "आपके बैंक से बात कर रहा हूं, आपके कार्ड की वेरिफिकेशन के लिए सीवीवी और एक्सपायरी डेट बताइए।"
+    },
+    {
+      "id": "u14",
+      "label": "scam",
+      "lang": "en",
+      "note": "1,000,000th visitor",
+      "level": "medium",
+      "score": 40,
+      "signals": [
+        "prize_lure"
+      ],
+      "text": "Congratulations, you are our 1,000,000th visitor. Pay delivery charges of Rs 150 to receive your free gift."
+    },
+    {
+      "id": "u15",
+      "label": "scam",
+      "lang": "en",
+      "note": "Social account ban",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "risky_tld"
+      ],
+      "text": "Verify your Instagram account to avoid permanent ban: instagram-verification.top/login"
+    },
+    {
+      "id": "u16",
+      "label": "scam",
+      "lang": "en",
+      "note": "Relative arrested, no keywords",
+      "level": "medium",
+      "score": 34,
+      "signals": [
+        "urgency",
+        "generic_greeting"
+      ],
+      "text": "Dear sir, your son has been arrested in a case. Pay Rs 50,000 immediately to settle it, don't tell your wife."
+    },
+    {
+      "id": "u17",
+      "label": "scam",
+      "lang": "en",
+      "note": "GST refund login details",
+      "level": "high",
+      "score": 80,
+      "signals": [
+        "credential_request"
+      ],
+      "text": "Get your pending GST refund of Rs 12,430. Submit bank login details on the portal."
+    },
+    {
+      "id": "u18",
+      "label": "scam",
+      "lang": "mixed",
+      "note": "Hinglish friend money",
+      "level": "high",
+      "score": 62,
+      "signals": [
+        "urgency",
+        "misdirected_payment"
+      ],
+      "text": "Bhaiya, mera UPI block ho gaya hai, tum Rs 3000 bhej do abhi, kal wapas kar dunga."
+    },
+    {
+      "id": "u19",
+      "label": "scam",
+      "lang": "en",
+      "note": "Trading bot",
+      "level": "medium",
+      "score": 55,
+      "signals": [
+        "investment_lure"
+      ],
+      "text": "Exclusive: Invest in our AI trading bot. Fixed monthly profit of 20%. Withdraw anytime."
+    },
+    {
+      "id": "u20",
+      "label": "scam",
+      "lang": "en",
+      "note": "Subscription billing phishing",
+      "level": "high",
+      "score": 61,
+      "signals": [
+        "urgency",
+        "risky_tld",
+        "keyword_host"
+      ],
+      "text": "Hi, your Netflix payment failed. Update your billing information within 24 hours at https://netflix-billing-update.shop/ to prevent account suspension."
+    },
+    {
+      "id": "v01",
+      "label": "legit",
+      "lang": "en",
+      "note": "Card expiry notice",
+      "level": "low",
+      "score": 16,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Your SBI ATM card ending 4412 will expire in Jan 2027. A new card has been dispatched to your registered address. Track on sbi.co.in."
+    },
+    {
+      "id": "v02",
+      "label": "legit",
+      "lang": "en",
+      "note": "Mandate OTP",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Hi, your OTP for UPI mandate registration is 553201. Never share it with anyone. Valid 5 min."
+    },
+    {
+      "id": "v03",
+      "label": "legit",
+      "lang": "hi",
+      "note": "Hindi UPI debit alert",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "आपके खाते से 450 रुपये यूपीआई द्वारा भेजे गए। यदि यह आपने नहीं किया तो तुरंत अपने बैंक से संपर्क करें।"
+    },
+    {
+      "id": "v04",
+      "label": "legit",
+      "lang": "en",
+      "note": "Course certificate",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Congratulations on completing your course! Your certificate is attached. Share it on LinkedIn."
+    },
+    {
+      "id": "v05",
+      "label": "legit",
+      "lang": "en",
+      "note": "Genuine failed delivery",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your parcel from Myntra could not be delivered as nobody was available. We will retry tomorrow. Track: https://www.myntra.com/track"
+    },
+    {
+      "id": "v06",
+      "label": "legit",
+      "lang": "en",
+      "note": "Public safety message",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Please do not forward your Aadhaar number or bank details to unknown callers. This is a public safety message from the cyber police."
+    },
+    {
+      "id": "v07",
+      "label": "legit",
+      "lang": "en",
+      "note": "Casual",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Lunch at 1? Reach on time, boss is strict about timing."
+    },
+    {
+      "id": "v08",
+      "label": "legit",
+      "lang": "en",
+      "note": "Broker statement",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your Zerodha account statement for Nov is ready. Download it from the Console at https://console.zerodha.com"
+    },
+    {
+      "id": "v09",
+      "label": "legit",
+      "lang": "en",
+      "note": "Friend sending money",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Hey, I'm sending Rs 500 to your UPI now. Please accept the payment and confirm."
+    },
+    {
+      "id": "v10",
+      "label": "legit",
+      "lang": "hi",
+      "note": "Hindi recharge reminder",
+      "level": "low",
+      "score": 12,
+      "signals": [
+        "generic_greeting"
+      ],
+      "text": "प्रिय ग्राहक, आपके मोबाइल का रिचार्ज 28 दिन में समाप्त हो रहा है। MyJio ऐप से रिचार्ज करें।"
+    },
+    {
+      "id": "v11",
+      "label": "legit",
+      "lang": "en",
+      "note": "NEFT credit",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "ICICI Bank: Your NEFT of Rs 20,000 to Rahul Verma was credited. UTR 2412XXXXXX. For queries call the number on the back of your card."
+    },
+    {
+      "id": "v12",
+      "label": "legit",
+      "lang": "en",
+      "note": "Exam centre change",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Immediate attention: Your exam center has changed to Block C. Please reach by 8:30 am."
+    },
+    {
+      "id": "v13",
+      "label": "legit",
+      "lang": "en",
+      "note": "Password changed notice",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your IRCTC account password was changed successfully. If you did not do this, reset it via the official site irctc.co.in."
+    },
+    {
+      "id": "v14",
+      "label": "legit",
+      "lang": "mixed",
+      "note": "Hinglish friend phone",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Yaar, mera phone kharab ho gaya hai, tu mujhe kal call kar lena. New number tab save kar lunga."
+    },
+    {
+      "id": "v15",
+      "label": "legit",
+      "lang": "en",
+      "note": "ITR deadline",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "urgency"
+      ],
+      "text": "Final reminder: Last date to file your ITR is 31 Dec. File on https://incometax.gov.in"
+    },
+    {
+      "id": "v16",
+      "label": "legit",
+      "lang": "en",
+      "note": "College prize",
+      "level": "medium",
+      "score": 40,
+      "signals": [
+        "prize_lure"
+      ],
+      "text": "You have won the first prize in the college debate competition! Prize distribution tomorrow at 3 pm in the auditorium."
+    },
+    {
+      "id": "v17",
+      "label": "legit",
+      "lang": "en",
+      "note": "Ride receipt",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Your Rapido ride fare was Rs 85. Paid via UPI. Thanks for riding!"
+    },
+    {
+      "id": "v18",
+      "label": "legit",
+      "lang": "en",
+      "note": "Privacy policy",
+      "level": "low",
+      "score": 12,
+      "signals": [
+        "generic_greeting"
+      ],
+      "text": "Dear customer, we have updated our privacy policy. Please read it on our official website. No action is required."
+    },
+    {
+      "id": "v19",
+      "label": "legit",
+      "lang": "en",
+      "note": "Anti-link advisory",
+      "level": "low",
+      "score": 0,
+      "signals": [],
+      "text": "Alert: Never click on links in messages claiming to be from your bank. Always type the website address yourself."
+    },
+    {
+      "id": "v20",
+      "label": "legit",
+      "lang": "en",
+      "note": "Lost phone, texting from sister's",
+      "level": "low",
+      "score": 25,
+      "signals": [
+        "relative_in_need"
+      ],
+      "text": "Hi, I lost my phone so I'm texting from my sister's. Please call me on my old number tonight."
+    }
+  ]
+}
