@@ -19,13 +19,13 @@ sets = [
     ("test_v01", None, "0.1.0", "Held-out when written. Rules had not been changed in response to it.", "लिखते समय अनदेखा सेट। नियम इसके आधार पर बदले नहीं गए थे।", True),
     ("dev", "eval_dev.json", ver, "Used while writing the rules. Not independent, so it overstates quality.", "नियम लिखते समय इस्तेमाल हुआ। स्वतंत्र नहीं, इसलिए गुणवत्ता बढ़ा-चढ़ाकर दिखाता है।", False),
     ("test_v02", "eval_test.json", ver, "Rules were then fixed using this set's errors. Not independent any more.", "फिर इसकी गलतियों से नियम सुधारे गए। अब स्वतंत्र नहीं।", False),
-    ("test2", "eval_test2.json", ver, "Written after the rules were frozen and run once. The most honest number here.", "नियम स्थिर होने के बाद लिखा और एक बार चलाया। यहां सबसे ईमानदार संख्या।", True),
+    ("test2", "eval_test2.json", ver, "Developer-written synthetic holdout. No rules were tuned on its reported errors.", "डेवलपर का बनाया कृत्रिम परीक्षण सेट। इसकी गलतियों से नियम नहीं बदले गए।", True),
 ]
 NAMES = {
     "test_v01": {"en": "Test set A, first run", "hi": "परीक्षण सेट A, पहली बार"},
     "dev": {"en": "Dev set (used to write rules)", "hi": "डेव सेट (नियम लिखने में प्रयुक्त)"},
     "test_v02": {"en": "Test set A, after fixes", "hi": "परीक्षण सेट A, सुधार के बाद"},
-    "test2": {"en": "Test set B, unseen", "hi": "परीक्षण सेट B, अनदेखा"},
+    "test2": {"en": "Test set B, held out", "hi": "परीक्षण सेट B, अनदेखा"},
 }
 out = []
 for sid, fname, v, en, hi, indep in sets:

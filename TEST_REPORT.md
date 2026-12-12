@@ -1,71 +1,54 @@
-# Test report
+# ScamLens AI release verification
 
-All numbers come from runs on the development machine (Windows 11, Python 3.12.2, Node 20.11.0) on 12 Dec 2026.
-Reproduce them with `run_tests.bat`.
+Windows, Python 3.12.2, Node 20.11.0 and headless Microsoft Edge. Testing used synthetic messages and local servers. No malicious URL was opened.
 
-## Automated tests: 83 passing, 0 failing (59 pytest + 24 Node)
+## Commands and results
 
-| Suite | Count | Covers |
-|---|---|---|
-| `backend/tests/test_engine.py` | 35 | Scam vs genuine messages, urgent-but-genuine, negated OTP advice, Hindi / Hinglish / mixed script, empty / whitespace / non-string / over-long input, control characters, emoji offsets, pathological input speed (< 3 s), no network during link analysis (sockets patched to fail), brand imitation, typosquats, emails and prices not treated as links, sensitive-number notice, no storage or logging calls in the engine, score monotonicity, hard signals not reduced |
-| `backend/tests/test_api.py` | 19 | Health, response shape, malformed JSON / fields / types → 422, 5,001 chars → 422, 40 KB body → 413, security headers, rate limit → 429, message text absent from logs and error bodies, path traversal blocked |
-| `backend/tests/test_eval.py` | 5 | Recall / FPR floors on the dev set and test set B, no genuine message ever "high", dataset integrity, JS parity fixture current |
-| `frontend/tests/engine.test.mjs` | 7 | JS engine input validation, never-safe, UPI trap, negation, code-point offsets, **field-by-field parity with Python on 168 inputs** |
-| `frontend/tests/ui.test.mjs` | 17 | EN/HI string keys identical, every engine output key translated, every rule has bilingual text, highlight segmentation (overlaps, out-of-range), meter range, no "safe" wording, sample and simulation data, eval summary consistency, no `innerHTML` / `eval` / inline handlers, no third-party origins |
+| Command or check | Result |
+|---|---|
+| `cmd /d /c run_tests.bat` | PASS. 63 pytest and 24 Node tests. Test set B evaluation completed. One Starlette/AnyIO deprecation warning. |
+| `python scripts/smoke_release.py` | PASS. Actual Uvicorn and static preview processes started on loopback. Six examples, blank/type validation, 5,000/5,001-character boundaries, 32 KB body cap and 11 static assets at `/scamlens/`. |
+| `python -m ruff check backend scripts/build_static.py scripts/smoke_release.py scripts/package_source.py` | PASS. |
+| `node --check` for each frontend JavaScript file | PASS. The frontend build consists of static assets and native JavaScript modules. |
+| `python scripts/build_static.py` | PASS. Built the browser-only demo using the shared rules. |
+| `python scripts/package_source.py` and the test, build and smoke commands from its fresh extraction | PASS. Inspected the exact ZIP allowlist and CRCs before extraction. Verified every member against the release tree, then ran tests, loopback smoke and the browser workflow from the verified extracted root. |
+| Clean virtual environment dependency installation against public PyPI | BLOCKED. The sandbox returned no available distribution for the first pinned package, FastAPI. The existing system Python installation satisfied `requirements.txt` and was used for extracted-source testing. |
+| Editable PPTX package and geometry checks | PASS for the package, 10 slides and geometry. Reviewed approximated slide previews and the embedded source images. Native PowerPoint export was blocked by Windows COM error `0x80070520`. |
 
-## Evaluation on labeled synthetic messages
+The four added backend cases verify streamed-body rejection and that malformed or overlong request bodies do not appear in errors. Existing tests also cover rate limits, response headers, Unicode spans, XSS-safe rendering helpers, bilingual UI keys, practice data and Python/JavaScript parity on 168 cases.
 
-"Flagged" = level medium or high. Positive class = scam.
+## Browser workflow
 
-| Set | n | Rules | Recall | False-positive rate | Precision | Accuracy | Independent |
-|---|---|---|---|---|---|---|---|
-| **Test set B** (`eval_test2.json`) | 40 | v0.2.1 | **0.90** (18/20) | **0.05** (1/20) | 0.95 | 0.925 | **Yes**: written after freezing, run once |
-| Test set A first run (`eval_test.json`) | 60 | v0.1.0 | 0.70 (21/30) | 0.20 (6/30) | 0.78 | 0.75 | Yes at the time |
-| Test set A after fixes | 60 | v0.2.1 | 1.00 (30/30) | 0.03 (1/30) | 0.97 | 0.98 | **No** |
-| Dev set (`eval_dev.json`) | 56 | v0.2.1 | 1.00 (28/28) | 0.00 (0/28) | 1.00 | 1.00 | **No** |
+- **PASS** at desktop 1366 px. Empty form, blank and overlong validation, 5,000-character boundary, Clear, English UPI refund trap, Hindi OTP request and interface toggle, Hinglish relative impersonation, look-alike KYC URL, and two benign samples. Confirmed strong warnings for the four scam examples and the lowest tier for both benign examples. The tests also cover medium risk and explainability.
+- **PASS** for opened evidence, keyboard focus into the explanation, arrow-key tab navigation, practice choice feedback and completion, delayed loading, cancellation on Clear, simulated API failure with browser fallback, retry and the error when the rules and API are both unavailable. The worked flow emitted no page exceptions or error-level browser logs.
+- **PASS** for mobile emulation at 360, 390 and 414 px. Checked page-level overflow in Check, Practice and How it works. The evaluation table can scroll in its own container.
+- **PASS** for the static app under the project subpath. Checked browser-only analysis without an API request and offline reload after the app shell was cached.
+- Reviewed the form and data flow for credential handling. The UI requests a redacted message or link, warns users to remove secrets and personal details, and has no banking credential fields. The link test checks for zero external requests. The lowest risk text advises independent verification and gives no safety guarantee.
+- **NOT RUN** on physical phones and with a screen reader. The Clipboard API success path depends on the browser permission context and was not asserted. Hindi copy lacks native-speaker review. No real customer messages or users were used.
 
-Only "high" counts as flagged (stricter setting), on test set B: recall 0.55, FPR 0.00.
+Release captures in `docs/screenshots/` are numbered 11-16. Captures 01-10 are from the original implementation, including the original 500 px narrow layout. The deck embeds release-era captures.
 
-**How to read this.**
-- All messages are synthetic and were written by the same person who wrote the rules. That inflates every number.
-- Test set B has 40 messages, so one error moves a rate by 5 points.
-- The v0.1 → v0.2 jump on test set A comes from fixing rules using that set's errors. It is not evidence of generalisation.
-- These figures say nothing about real-world accuracy.
+## Evaluation methodology and result
 
-**Errors on test set B (rules v0.2.1).**
-- Missed scam `u09`: a Hinglish electricity cut-off ("connection aaj raat kat jayega"). It is not covered by the English and Hindi utility patterns.
-- Missed scam `u15`: an Instagram verification link. Instagram is not in the brand list, so only the risky-TLD signal fired.
-- False positive `v16`: a genuine college prize ("You have won the first prize") triggered the prize-lure rule. It was flagged "some warning signs", not "strong".
+The positive class is scam. Medium and high count as flagged. Metrics use the original labels and frozen rule versions. Rerunning current rules reproduced all checked-in output JSONs for development, set A after tuning, and set B. Extracting Git snapshot 8ce65b9 and rerunning its evaluator also reproduced the historical v0.1 set A output exactly. Normalized exact-text checks found no duplicates within or across the three sets. This does not establish independence from wording patterns used to design the rules. The same developer authored all synthetic messages and the rules. Set B was committed with v0.2.1. The author's description of writing it after the freeze cannot be independently established from Git. The takeover made no detection-rule changes.
 
-Results files: `eval/results_*.json`. Summary shown in the app: `frontend/data/eval_summary.json`.
+| Set | Accuracy | Scam recall | False-positive rate |
+|---|---:|---:|---:|
+| Set B, 40 synthetic messages, v0.2.1 | 92.5% (37/40) | 90% (18/20) | 5% (1/20) |
+| Set A after tuning, v0.2.1 | 98.3% (59/60) | 100% (30/30) | 3.3% (1/30) |
+| Set A first run, historical v0.1 | 75% (45/60) | 70% (21/30) | 20% (6/30) |
+| Development set, used for tuning | 100% (56/56) | 100% (28/28) | 0% (0/28) |
 
-## Manual / visual checks (screenshots in docs/screenshots)
+Set B precision was 94.7% (18/19). At the high-only threshold, recall was 55% (11/20), FPR 0% (0/20), and accuracy 77.5% (31/40). Set B has 33 English, 4 Hindi and 3 mixed-language examples. These subsets are too small to estimate language-specific reliability. The two misses were a Hinglish utility cut-off and an Instagram verification lure. A genuine college prize was flagged. Real-world accuracy is unknown.
 
-Ten screenshots were captured from the running app with headless Edge (`scripts/shoot.ps1`) and inspected:
-- the empty state
-- a high-risk UPI trap
-- a Hindi UI with a Hindi message
-- an urgent-but-genuine notice
-- a KYC message with a look-alike link
-- a narrow Hinglish result
-- practice: the scenario list and feedback on an unsafe choice
-- the "How it works" evaluation table
-- the narrow empty state
+[Official reporting guidance from the Department of Telecommunications](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2307871&lang=1&reg=48)
 
-The screenshots confirmed:
-- highlights, the verdict, the do-this-now list, link findings and reporting help all render
-- the Hindi interface renders
-- the low-risk result says "not a guarantee"
-- no horizontal overflow at a **500 px** viewport
+## Final publication handoff
 
-## Not verified (honest gaps)
-
-- **Interactive browser tests were not run.** In this sandbox, headless Edge does not answer page-level DevTools commands, and `--dump-dom` returned empty output. No automated test covers clicking, keyboard tab navigation, focus movement, the service worker or the in-browser offline fallback. The JS engine and render logic are unit-tested in Node instead.
-- **Widths below 500 px were not verified.** Headless Edge lays out at about 500 px minimum, so 360–414 px phone widths are unchecked.
-- **No screen-reader testing.** ARIA roles, labels and live regions are in the markup but have not been tested with a screen reader.
-- **No real-message testing**, and no native-speaker review of the Hindi.
-- **The rate limiter is in-memory and per process.** It resets on restart.
-
-## Process note
-
-During development, headless Edge test runs were stopped with commands that killed all `msedge`, `python` and `node` processes on the machine (`Stop-Process` / `taskkill /IM`). That may have interrupted other running workspaces such as CivicLedger. The screenshot script now stops only the PIDs it starts and picks a free port. It also checks it is talking to ScamLens before taking any screenshot, after one run accidentally captured CivicLedger on a shared port. Those images were deleted.
+| Check | Result |
+|---|---|
+| `cmd /c run_tests.bat` and `python scripts/smoke_release.py` | PASS on the release workspace. Local English, Hindi and Hinglish scam samples returned high risk. The browser-only preview served all 11 expected assets at a project subpath and exposed no Python API. |
+| `python -m ruff check backend eval scripts` and `node --check` on the front-end scripts and service worker | PASS. |
+| Public GitHub and Pages checks | BLOCKED. This shell denied outbound GitHub sockets with WinError 10013. Public browser flows, asset loads, console output and offline reload have yet to be verified on Pages. The browser evidence above is from the earlier local run. |
+| PPTX package and preflight | PASS for the existing 10-slide package and approximate local rendering. A test copy confirmed hyperlink relationships and nonoverlapping title-slide placement with only two package parts changed. The submission PPTX awaits verified URLs. |
+| Repository privacy review | No credential patterns found in the reviewed release paths or reachable history. Test fixtures contain illustrative email and URL examples. New public commits use GitHub's no-reply author email when made through the deployment guide. |

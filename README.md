@@ -1,4 +1,4 @@
-# ScamLens: think before you pay
+# ScamLens AI
 
 An explainable, privacy-first scam checker for Indian digital-payment users, in English and Hindi.
 Paste a suspicious SMS, WhatsApp or email message, or a link. ScamLens marks the exact phrases that match
@@ -6,10 +6,14 @@ known scam patterns, explains each one in plain language and lists safe next ste
 
 Team **NeuralNova** (Srashti Choudhary, solo, GitHub `SRASHTI2004`). Snow Code 2026, track 3: Cybersecurity & Deepfakes.
 
+<!-- public-release -->
+Public repository and live demo links are pending verification.
+<!-- /public-release -->
+
 > **Prototype.** ScamLens is a decision aid built on transparent rules and tested only on synthetic messages.
 > It is not production fraud detection and never says a message is safe.
 
-![High-risk result](docs/screenshots/02-high-risk-desktop.png)
+![High-risk result](docs/screenshots/12-release-desktop-upi.png)
 
 ## What it does
 
@@ -23,8 +27,8 @@ Team **NeuralNova** (Srashti Choudhary, solo, GitHub `SRASHTI2004`). Snow Code 2
 | Reassurance handling: routine debit alerts, OTP notices and safety advice lower weak signals only; strong signals are never reduced | Working |
 | English, Hindi (Devanagari) and Hinglish input; full English/Hindi interface | Working (Hindi copy needs native-speaker review) |
 | Safe next steps + Indian reporting channels (1930, cybercrime.gov.in, Sanchar Saathi) | Working |
-| Offline fallback: identical rules engine in the browser if the server is unreachable | Working; parity with the server verified by test, browser path not exercised by an automated browser test |
-| Scam-awareness practice: 3 bilingual branching scenarios | Working |
+| Offline fallback: equivalent browser rules if the server is unreachable | Verified in Edge. The static demo also reloads offline after its first successful visit. |
+| Scam-awareness practice: 3 bilingual choice-and-feedback scenarios | Working |
 | Screenshot upload / OCR | **Not built** (no free local OCR engine was available offline) |
 | Deepfake detection | **Not built, and not claimed** |
 
@@ -32,10 +36,9 @@ Team **NeuralNova** (Srashti Choudhary, solo, GitHub `SRASHTI2004`). Snow Code 2
 
 ## Run it (Windows)
 
-Requires Python 3.12 and, for frontend tests only, Node.js 20. No npm install. No internet needed at runtime.
+Requires Python 3.12 and, for frontend tests, Node.js 20 or newer. No npm install. Installing Python dependencies requires package access. Both run modes need no API key. Run these commands from the project root or the extracted ZIP root.
 
 ```bat
-cd C:\Users\Srashti\Documents\DecemberHackathons\SnowCode2026
 python -m pip install -r requirements.txt
 start.bat
 ```
@@ -45,7 +48,7 @@ Open http://127.0.0.1:8000. If port 8000 is taken, run `start.bat 8010` and open
 Equivalent single command:
 
 ```bat
-python -m uvicorn scamlens.api:app --app-dir backend --host 127.0.0.1 --port 8000
+python -m uvicorn scamlens.api:app --app-dir backend --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 Demo deep links: `/?sample=refund&auto=1`, `/?sample=hindi_otp&auto=1&lang=hi`, `/?tab=practice`, `/?tab=about`.
@@ -56,18 +59,18 @@ Demo deep links: `/?sample=refund&auto=1`, `/?sample=hindi_otp&auto=1&lang=hi`, 
 run_tests.bat
 ```
 
-This runs 59 backend tests, 24 frontend tests and the evaluation script. See [TEST_REPORT.md](TEST_REPORT.md).
+This runs 63 backend tests, 24 frontend tests and evaluation set B. Run `python scripts/smoke_release.py` for live loopback HTTP checks and a static build preview. See [TEST_REPORT.md](TEST_REPORT.md).
 
 ## Measured results (synthetic data only)
 
 | Set | Messages (scam / genuine) | Rules | Scams flagged | Genuine flagged | Independent? |
 |---|---|---|---|---|---|
-| Test set B (`eval_test2.json`) | 40 (20 / 20) | v0.2.1 | **90%** (18/20) | **5%** (1/20) | **Yes**: written after rules were frozen, run once |
+| Test set B (`eval_test2.json`) | 40 (20 / 20) | v0.2.1 | **90%** (18/20) | **5%** (1/20) | Reported holdout. Same developer authored messages and rules. |
 | Test set A, first run | 60 (30 / 30) | v0.1.0 | 70% (21/30) | 20% (6/30) | Yes, at the time |
 | Test set A, after fixes | 60 (30 / 30) | v0.2.1 | 100% (30/30) | 3% (1/30) | No: rules were fixed using its errors |
 | Dev set | 56 (28 / 28) | v0.2.1 | 100% (28/28) | 0% (0/28) | No: used to write the rules |
 
-"Flagged" means level "some" or "strong" warning signs. All messages were written by the developer. The sets are small,
+"Flagged" means level "some" or "strong" warning signs. On set B, accuracy was **92.5%** (37/40). All messages were written by the developer. The sets are small,
 so the true error rates on real traffic are unknown and could be much worse.
 
 ## Project layout
@@ -90,6 +93,10 @@ docs/                     screenshots, architecture diagram, demo script, projec
 [RESEARCH](RESEARCH.md) · [CONCEPT_SCORECARD](CONCEPT_SCORECARD.md) · [PRODUCT_SPEC](PRODUCT_SPEC.md) · [ARCHITECTURE](ARCHITECTURE.md) ·
 [TEST_REPORT](TEST_REPORT.md) · [PROGRESS](PROGRESS.md) · [HANDOVER](HANDOVER.md) · [SUBMISSION_CHECKLIST](SUBMISSION_CHECKLIST.md) ·
 [Demo script](docs/DEMO_SCRIPT.md) · [Project description](docs/PROJECT_DESCRIPTION.md)
+
+## Static demo and release assets
+
+Use the [deployment guide](docs/DEPLOYMENT.md) to preview the browser-only build or publish it to GitHub Pages. The editable deck is in `submission-assets/`. Run `python scripts/package_source.py` to build the source ZIP in the same directory. [Event requirements](HACKATHON.md) records what the public listing confirms.
 
 ## Limitations
 

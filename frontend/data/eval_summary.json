@@ -167,7 +167,7 @@
   },
   {
     "name": {
-      "en": "Test set B, unseen",
+      "en": "Test set B, held out",
       "hi": "परीक्षण सेट B, अनदेखा"
     },
     "id": "test2",
@@ -188,8 +188,8 @@
     "high_only_fpr": 0.0,
     "independent": true,
     "note": {
-      "en": "Written after the rules were frozen and run once. The most honest number here.",
-      "hi": "नियम स्थिर होने के बाद लिखा और एक बार चलाया। यहां सबसे ईमानदार संख्या।"
+      "en": "Developer-written synthetic holdout. No rules were tuned on its reported errors.",
+      "hi": "डेवलपर का बनाया कृत्रिम परीक्षण सेट। इसकी गलतियों से नियम नहीं बदले गए।"
     },
     "errors": [
       {

@@ -1,162 +1,140 @@
-# Slide content for the final deck. Executed by build_pptx.py (shares its namespace: Slide, para, colours, pic support).
-import json as _json
+# Editable slide content. Executed in the OOXML builder namespace.
+import json
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "docs" / "screenshots"
-EV = {d["id"]: d for d in _json.loads((ROOT / "frontend" / "data" / "eval_summary.json").read_text(encoding="utf-8"))}
-pct = lambda x: f"{round(x * 100)}%"
-
+summary = json.loads((ROOT / "frontend/data/eval_summary.json").read_text(encoding="utf-8"))
+holdout = next(row for row in summary if row["id"] == "test2")
 slides = []
 
-# 1 Title
-s = Slide(); slides.append(s)
-s.box(0, 0, 0.35, 7.5, TEAL, name="Side band")
-s.box(0.9, 1.0, 7, 0.5, None, [para("SNOW CODE 2026  |  CYBERSECURITY & DEEPFAKES TRACK", 15, True, TEAL, space=0)], name="Kicker")
-s.title_at("ScamLens", 0.9, 1.5, 7.2, 1.3, 60)
-s.box(0.9, 2.9, 7.0, 1.6, None, [
-    para("Think before you pay.", 30, True, TEAL, space=0),
-    para("An explainable, privacy-first scam checker for Indian digital-payment users, in English and Hindi.", 19, False, WHITE)], name="Tagline")
-s.box(0.9, 5.1, 7.0, 1.5, None, [
-    para("Team NeuralNova  |  Srashti Choudhary (solo)  |  GitHub: SRASHTI2004", 15, False, MUTED, space=0),
-    para("Working local prototype  |  83 automated tests passing  |  evaluated on synthetic messages only", 14, False, AMBER)], name="Team")
-s.pic(SHOTS / "02-high-risk-desktop.png", 8.3, 0.6, 4.5, 6.2, "Screenshot: high-risk result")
 
-# 2 Problem
-s = Slide("The problem: scams win in the seconds before a payment"); slides.append(s)
-s.box(0.6, 1.6, 4.3, 2.4, PANEL, [
-    para("Rs 22,845 crore", 38, True, RED, space=0),
-    para("reported lost to cyber financial fraud in India in 2024, up 206% from Rs 7,465 crore in 2023", 15, False, WHITE)], name="Stat 1", anchor="ctr")
-s.box(5.1, 1.6, 3.6, 2.4, PANEL, [
-    para("36 lakh+", 38, True, AMBER, space=0),
-    para("financial cyber-fraud complaints received in 2024", 15, False, WHITE)], name="Stat 2", anchor="ctr")
-s.box(8.9, 1.6, 3.8, 2.4, PANEL, [
-    para("Source", 14, True, TEAL, space=0),
-    para("Ministry of Home Affairs reply in the Lok Sabha (July 2025), as reported by Times of India and Economic Times. Reported complaint amounts, not audited losses.", 12, False, MUTED)], name="Source", anchor="ctr")
-s.card(0.6, 4.3, 6.0, 2.5, "What people receive", [
-    "'KYC expired, account blocked today' with a look-alike link",
-    "'Enter your UPI PIN to receive the refund'",
-    "Fake police or CBI 'digital arrest' calls and chats"], RED)
-s.card(6.8, 4.3, 5.9, 2.5, "Why existing warnings fall short", [
-    "Most say 'suspicious' without saying which words, or why",
-    "Little help in Hindi or Hinglish",
-    "Some send the links you receive to a cloud service to check"], AMBER)
+def slide(title=None):
+    page = Slide(title)
+    slides.append(page)
+    return page
 
-# 3 Solution
-s = Slide("Solution: paste, see why, act safely"); slides.append(s)
-s.card(0.6, 1.6, 5.6, 1.6, "1. Paste", ["SMS, WhatsApp or email text, or a link", "English, Hindi or Hinglish"], TEAL, size=14)
-s.card(0.6, 3.35, 5.6, 1.75, "2. See exactly why", ["Risk level with an uncertainty band", "Risky phrases marked in the message", "A plain reason for every warning"], AMBER, size=14)
-s.card(0.6, 5.25, 5.6, 1.55, "3. Act safely", ["Steps matched to the scam type", "1930, cybercrime.gov.in, Sanchar Saathi"], RED, size=14)
-s.pic(SHOTS / "05-link-risk.png", 6.5, 1.6, 6.2, 4.6, "Screenshot: KYC message with look-alike link")
-s.box(6.5, 6.3, 6.2, 0.55, None, [para("Real screenshot. The lowest result reads 'No strong warning signs found' and never 'safe'.", 13, False, MUTED, space=0)], name="Caption")
 
-# 4 Journey screenshots
-s = Slide("Working product: one journey, three outcomes"); slides.append(s)
-for i, (img, cap, sub) in enumerate([
-        ("02-high-risk-desktop.png", "UPI 'receive money' trap", "Strong warning signs. First step: a UPI PIN is only for paying."),
-        ("03-hindi-desktop.png", "Hindi message, Hindi interface", "Fake KYC deadline plus an OTP request, explained in Hindi."),
-        ("04-genuine-urgent.png", "Urgent but genuine notice", "No strong signs. Still says it is not a guarantee.")]):
-    x = 0.6 + i * 4.1
-    s.pic(SHOTS / img, x, 1.6, 3.9, 3.9, "Screenshot: " + cap)
-    s.box(x, 5.6, 3.9, 1.3, None, [para(cap, 16, True, [RED, AMBER, TEAL][i], space=0), para(sub, 13, False, WHITE)], name="Caption")
+def lines(page, x, y, w, h, heading, text, accent=TEAL):
+    page.box(x, y, w, h, None, [
+        para(heading, 21, True, accent, space=0),
+        *[para(item, 17, space=13) for item in text],
+    ], name=heading, inset=0)
 
-# 5 Learning + mobile + transparency
-s = Slide("Practice mode, mobile layout and transparency"); slides.append(s)
-s.pic(SHOTS / "08-practice-feedback.png", 0.6, 1.6, 5.0, 3.8, "Screenshot: practice feedback")
-s.pic(SHOTS / "06-mobile-result.png", 5.85, 1.6, 2.1, 5.2, "Screenshot: narrow-screen result")
-s.pic(SHOTS / "09-about-evaluation.png", 8.2, 1.6, 4.5, 3.8, "Screenshot: how it works and evaluation")
-s.box(0.6, 5.5, 5.0, 1.4, None, [para("Practice: 3 bilingual scenarios", 16, True, TEAL, space=0), para("Branching choices with feedback on why a choice is risky.", 13)], name="Caption")
-s.box(8.2, 5.5, 4.5, 1.4, None, [para("How it works", 16, True, TEAL, space=0), para("States there is no AI model, the privacy rules, the limits, and the measured results.", 13)], name="Caption")
 
-# 6 Innovations
-s = Slide("Key innovations and differentiation"); slides.append(s)
-s.card(0.6, 1.6, 6.0, 2.5, "Explainable by design", [
-    "Every warning traces to the exact words that caused it",
-    "Strong vs supporting signs; uncertainty shown as a band",
-    "Reassuring wording lowers weak signals only, never strong ones"], TEAL, size=14)
-s.card(6.8, 1.6, 5.9, 2.5, "Built for Indian UPI scams", [
-    "24 signals: UPI collect / QR / PIN-to-receive traps, KYC, digital arrest, APK and remote-access apps, fake challans",
-    "English, Hindi and Hinglish input; full Hindi interface"], AMBER, size=14)
-s.card(0.6, 4.3, 6.0, 2.5, "Private and offline", [
-    "Links are read as text: never opened, resolved or uploaded",
-    "Runs locally; the same rules run in the browser if the server is down",
-    "Stores and logs nothing; never asks for an OTP or PIN"], TEAL, size=14)
-s.card(6.8, 4.3, 5.9, 2.5, "Compared with existing tools", [
-    "Google Messages checks links by uploading them to Google; ScamLens never uploads links",
-    "Pixel Scam Detection lists no Hindi in its help page",
-    "Detection quality versus these tools was not measured"], RED, size=13)
+s = slide()
+s.box(0, 0, 0.24, 7.5, TEAL, name="Brand accent")
+s.box(0.86, 1.35, 11, 0.45, None,
+      [para("CYBERSECURITY & DEEPFAKES TRACK", 16, True, TEAL, space=0)], name="Track", inset=0)
+s.title_at("ScamLens AI", 0.72, 1.9, 11.7, 1.17, 61)
+s.box(0.86, 3.12, 10.8, 1.32, None, [
+    para("Spot the warning signs before you pay", 30, True, WHITE, space=0),
+    para("A bilingual decision aid for Indian digital-payment users", 20, color=MUTED, space=12),
+], name="Subtitle", inset=0)
+s.box(0.86, 5.45, 11, 0.8, None,
+      [para("Srashti Choudhary  •  NeuralNova  •  Solo participant", 19, color=TEAL, space=0)], name="Participant", inset=0)
 
-# 7 Architecture
-s = Slide("Architecture (built)"); slides.append(s)
-s.box(0.6, 1.7, 2.6, 1.6, PANEL, [para("Browser UI", 18, True, TEAL, space=0), para("Vanilla JS, EN/HI, strict CSP", 13)], name="UI", line=TEAL)
-s.box(3.4, 2.3, 0.35, 0.4, MUTED, geom="rightArrow", name="Arrow")
-s.box(3.95, 1.7, 2.6, 1.6, PANEL, [para("FastAPI", 18, True, TEAL, space=0), para("Size caps, rate limit, no logging", 13)], name="API", line=TEAL)
-s.box(6.75, 2.3, 0.35, 0.4, MUTED, geom="rightArrow", name="Arrow")
-s.box(7.3, 1.7, 2.6, 1.6, PANEL, [para("Rules engine", 18, True, AMBER, space=0), para("Regex signals, link parser, noisy-OR", 13)], name="Engine", line=AMBER)
-s.box(10.1, 2.3, 0.35, 0.4, MUTED, geom="rightArrow", name="Arrow")
-s.box(10.65, 1.7, 2.05, 1.6, PANEL, [para("rules.json", 18, True, RED, space=0), para("Single source, bilingual", 13)], name="Rules", line=RED)
-s.card(0.6, 3.7, 4.0, 3.1, "Deterministic, not AI", ["No ML model, no external API", "Score = 1 - product of (1 - weight)", "Thresholds: 0.6 strong, 0.3 some"], AMBER, size=14)
-s.card(4.8, 3.7, 3.8, 3.1, "Offline fallback", ["engine.js mirrors engine.py", "Parity test: 168/168 inputs identical", "Service worker caches the app"], TEAL, size=14)
-s.card(8.8, 3.7, 3.9, 3.1, "Security", ["textContent only; no innerHTML", "No third-party requests", "Links never fetched (socket-blocked test)"], RED, size=14)
+s = slide("Scams turn routine messages into urgent decisions")
+lines(s, 0.65, 1.8, 5.6, 4.8, "What users see", [
+    '“Enter your UPI PIN to receive a refund.”',
+    '“Your account will be blocked today. Update KYC.”',
+    '“I have a new number. Send money urgently.”',
+])
+lines(s, 6.8, 1.8, 5.7, 4.8, "Who needs a second opinion", [
+    "New UPI users receiving payment requests.",
+    "Hindi-speaking family members evaluating forwarded messages.",
+    "Students and gig workers targeted by job, loan or refund pitches.",
+], AMBER)
 
-# 8 Testing and evaluation
-s = Slide("Testing and evaluation (measured, synthetic data)"); slides.append(s)
-b = EV["test2"]
-s.box(0.6, 1.6, 4.0, 2.6, PANEL, [
-    para("Independent held-out set", 15, True, TEAL, space=0),
-    para(f"{b['tp']} of {b['tp'] + b['fn']} scams flagged", 26, True, WHITE, space=6),
-    para(f"{b['fp']} of {b['fp'] + b['tn']} genuine flagged", 26, True, WHITE, space=2),
-    para(f"Test set B: {b['n']} messages, written after the rules were frozen, run once", 12, False, MUTED, space=6)], name="Headline", anchor="ctr", line=TEAL)
-rows = [("Set", "n", "Scams flagged", "Genuine flagged", "Independent?")]
-for k, label in (("test2", "Test set B (unseen)"), ("test_v01", "Test set A, first run (v0.1)"), ("test_v02", "Test set A after fixes"), ("dev", "Dev set")):
-    d = EV[k]
-    rows.append((label, str(d["n"]), f"{pct(d['recall'])} ({d['tp']}/{d['tp'] + d['fn']})", f"{pct(d['false_positive_rate'])} ({d['fp']}/{d['fp'] + d['tn']})",
-                 "Yes" if d["independent"] else "No, used for tuning"))
-y = 1.6
-widths = [2.6, 0.5, 1.55, 1.6, 1.4]
-for r_i, row in enumerate(rows):
-    x = 4.8
-    for c_i, cell in enumerate(row):
-        col = TEAL if r_i == 0 else (WHITE if rows[r_i][4] == "Yes" else MUTED)
-        s.box(x, y, widths[c_i], 0.5, PANEL if r_i else None, [para(cell, 12 if r_i else 11, r_i == 0 or (c_i == 0 and row[4] == "Yes"), col, space=0)], name="Cell", anchor="ctr", inset=0.08)
-        x += widths[c_i] + 0.05
-    y += 0.55
-s.card(0.6, 4.45, 6.0, 2.4, "Automated tests: 83 passing", [
-    "59 pytest: engine, API validation, security headers, rate limit, no logging, evaluation floors",
-    "24 Node: JS/Python parity, translations, highlight logic, XSS hygiene"], TEAL, size=13)
-s.card(6.8, 4.45, 5.9, 2.4, "How to read these numbers", [
-    "All messages are synthetic and written by the developer",
-    "Small sets: one error moves a rate by 3-5 points",
-    "Not real-world accuracy; not production-grade"], RED, size=13)
+s = slide("The message-checking workflow")
+lines(s, 0.65, 1.7, 3.8, 4.7, "1. Paste a message", [
+    "Use an SMS, chat, email or link after removing personal information.",
+    "English, Hindi and common Hinglish wording.",
+])
+lines(s, 4.75, 1.7, 3.8, 4.7, "2. Review the signs", [
+    "Read the risk level and the limits of the check.",
+    "Open a highlighted phrase to see why it was flagged.",
+], AMBER)
+lines(s, 8.85, 1.7, 3.8, 4.7, "3. Verify before acting", [
+    "Follow actions matched to the warning signs.",
+    "If money was lost, contact the bank and use official reporting channels.",
+])
 
-# 9 Users and impact
-s = Slide("Who it helps and the impact we aim for"); slides.append(s)
-s.card(0.6, 1.6, 3.9, 2.5, "UPI-first users", ["New digital-payment users", "Frequent targets of KYC scares and collect requests"], TEAL, size=14)
-s.card(4.7, 1.6, 3.9, 2.5, "Families and seniors", ["People forwarding 'is this real?' messages", "Prefer Hindi and plain wording"], AMBER, size=14)
-s.card(8.8, 1.6, 3.9, 2.5, "Students and gig workers", ["Fake job, loan and refund offers", "Little room to absorb a loss"], RED, size=14)
-s.box(0.6, 4.4, 12.1, 2.4, PANEL, [
-    para("Intended impact (goals, not measured outcomes)", 17, True, TEAL, space=0),
-    para("Pause a rushed payment with a clear second opinion at the moment of decision.", 15, False, WHITE, bullet=True),
-    para("Teach the recurring tactics (urgency, impersonation, PIN-to-receive) so people spot the next one themselves.", 15, False, WHITE, bullet=True),
-    para("Route victims to 1930 and cybercrime.gov.in quickly. ScamLens is a decision aid, not a replacement for the bank or the police.", 15, False, WHITE, bullet=True)], name="Impact")
+s = slide("Example of a UPI refund trap")
+s.pic(SHOTS / "12-release-desktop-upi.png", 0.64, 1.62, 8.32, 4.92,
+      "ScamLens desktop result with the UPI warning and recommended actions", top=0.147)
+lines(s, 9.25, 1.8, 3.43, 4.9, "Evidence in context", [
+    "The message asks for a UPI PIN to receive money.",
+    "The result opens with strong warning signs and guidance on independently verifying the payment.",
+], AMBER)
 
-# 10 Status, limits, roadmap
-s = Slide("Honest status, limits and roadmap"); slides.append(s)
-s.card(0.6, 1.6, 4.0, 5.2, "Built and working", [
-    "Paste-and-check with evidence highlighting",
-    "24 text signals, 12 link checks, 19 brands",
-    "English / Hindi / Hinglish",
-    "Offline browser fallback",
-    "Practice scenarios",
-    "83 automated tests"], TEAL, size=14)
-s.card(4.8, 1.6, 4.0, 5.2, "Limits and not verified", [
-    "Misses new wording; no sender check",
-    "Synthetic-only evaluation, small sets",
-    "No automated in-browser click tests (sandbox); phones under 500 px unchecked",
-    "Hindi text needs native review",
-    "No OCR; no deepfake detection (not claimed)"], RED, size=13)
-s.card(9.0, 1.6, 3.7, 5.2, "Roadmap", [
-    "Local OCR for screenshots",
-    "Larger independent test set from public advisories",
-    "More brands and Hinglish patterns",
-    "Regional languages",
-    "Android share-to-check"], AMBER, size=14)
+s = slide("Hindi and Hinglish support")
+s.pic(SHOTS / "13-release-desktop-hindi.png", 0.64, 1.65, 8.25, 4.99,
+      "Hindi ScamLens interface explaining a synthetic OTP request")
+s.pic(SHOTS / "16-release-mobile-verdict.png", 9.38, 1.65, 2.32, 4.75,
+      "ScamLens Hinglish warning at a 390 CSS-pixel mobile viewport")
+s.box(8.98, 6.42, 3.42, 0.44, None, [para("Hinglish result at 390 px", 14, color=MUTED, space=0)], name="Mobile caption")
+
+s = slide("Practice before a real message arrives")
+s.pic(SHOTS / "14-release-desktop-practice.png", 0.64, 1.67, 7.9, 4.85,
+      "Practice mode showing feedback on a simulated UPI refund choice", top=0.015)
+lines(s, 8.85, 1.8, 3.87, 4.75, "Three bilingual scenarios", [
+    "Refund collect request",
+    "KYC phishing link",
+    "Relative using a new number",
+    "Each choice explains what to do and why.",
+])
+
+s = slide("Architecture and technology")
+lines(s, 0.65, 1.72, 5.84, 4.7, "Local app", [
+    "HTML, CSS and vanilla JavaScript provide the bilingual interface.",
+    "FastAPI and Uvicorn serve the app and run the Python engine on loopback.",
+    "JavaScript can analyze messages when the local API is unavailable.",
+])
+lines(s, 6.83, 1.72, 5.84, 4.7, "Browser-only demo", [
+    "The static build runs the JavaScript engine directly on the device.",
+    "Both engines load the same bilingual rule definitions from rules.json.",
+    "A service worker caches app assets. Suspect links are parsed as text.",
+], AMBER)
+s.box(0.65, 6.35, 12.05, 0.5, None, [
+    para("Deterministic rules  •  No model or paid API  •  168 Python / JavaScript parity cases", 15, True, TEAL, space=0),
+], name="Technical evidence", inset=0)
+
+s = slide("Synthetic evaluation")
+for i, (metric, value, detail) in enumerate([
+    ("Accuracy", f'{holdout["accuracy"]:.1%}', "37 of 40 correctly classified"),
+    ("Scam recall", f'{holdout["recall"]:.0%}', "18 of 20 scams flagged"),
+    ("False-positive rate", f'{holdout["false_positive_rate"]:.0%}', "1 of 20 genuine messages flagged"),
+]):
+    x = 0.65 + 4.13 * i
+    s.box(x, 1.72, 3.95, 2.35, PANEL, [
+        para(metric, 16, True, TEAL, space=0), para(value, 45, True, WHITE, space=7),
+        para(detail, 15, color=MUTED, space=4),
+    ], name=metric, inset=0.20, anchor="ctr")
+lines(s, 0.65, 4.45, 12.0, 2.25, "How the benchmark was run", [
+    "Test set B contains 40 developer-written messages. Medium and high count as flagged.",
+    "Two scams were missed and one genuine prize notice was flagged. Real-world accuracy is unknown.",
+])
+
+s = slide("Differentiation and intended social impact")
+lines(s, 0.65, 1.8, 5.75, 4.65, "What the tool adds", [
+    "Exact phrase highlights with plain-language explanations.",
+    "India-specific patterns for UPI collect requests, OTP requests and KYC messages.",
+    "Message checks and scam practice in the same bilingual interface.",
+])
+lines(s, 6.85, 1.8, 5.7, 4.65, "What users can do", [
+    "Pause a payment and verify it in their own app.",
+    "Learn recurring tactics they may recognize next time.",
+    "Find the official channels for reporting a loss or suspicious communication.",
+], AMBER)
+
+s = slide("Limitations and next steps")
+lines(s, 0.65, 1.8, 5.75, 4.65, "Current limits", [
+    "Rules miss new wording and some short messages.",
+    "Link checks use the address text. Sender identity and live site behavior remain unknown.",
+    "Scope covers pasted text and links. Hindi copy needs native review.",
+], AMBER)
+lines(s, 6.85, 1.8, 5.7, 4.65, "Next steps", [
+    "Measure performance with a larger independently labeled evaluation set.",
+    "Extend Hinglish and regional-language coverage.",
+    "Explore local screenshot OCR and test workflows with target users.",
+])

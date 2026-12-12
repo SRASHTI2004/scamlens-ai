@@ -55,6 +55,14 @@ def test_huge_body_rejected_before_parsing():
     assert r.status_code == 413
 
 
+def test_body_limit_and_headers_for_streamed_request():
+    chunks = iter((b"x" * 16_001, b"x" * 16_001))
+    r = client.post("/api/analyze", content=chunks, headers={"content-type": "application/json"})
+    assert r.status_code == 413
+    assert r.headers["cache-control"] == "no-store"
+    assert r.headers["x-content-type-options"] == "nosniff"
+
+
 def test_security_headers_present():
     r = client.get("/api/health")
     assert "default-src 'self'" in r.headers["content-security-policy"]
@@ -76,6 +84,13 @@ def test_message_text_is_not_logged_or_echoed_in_errors(capfd, caplog):
     out = capfd.readouterr()
     assert secret not in out.out + out.err + caplog.text
     assert secret not in bad.text
+
+
+@pytest.mark.parametrize("body", [b'{"text":"synthetic-secret"', b'{"text": ["synthetic-secret"]}', b'{"text":"synthetic-secret' + b'x' * 5000 + b'"}'])
+def test_validation_errors_never_echo_payload(body):
+    response = client.post("/api/analyze", content=body, headers={"content-type": "application/json"})
+    assert response.status_code == 422
+    assert response.json() == {"error": "invalid_message"}
 
 
 def test_docs_and_openapi_not_exposed():

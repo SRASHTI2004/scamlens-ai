@@ -7,7 +7,8 @@ if (-not (Test-Path $edge)) { $edge = "C:\Program Files\Microsoft\Edge\Applicati
 $out = Join-Path $root "docs\screenshots"
 New-Item -ItemType Directory -Force $out | Out-Null
 $port = [int](python -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
-$profileDir = Join-Path $env:TEMP "scamlens-shot-profile"
+$profileDir = Join-Path $root (".release-qa\shot-profile-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Force $profileDir | Out-Null
 $srv = Start-Process -FilePath python -ArgumentList "-m","uvicorn","scamlens.api:app","--app-dir","backend","--host","127.0.0.1","--port","$port","--log-level","warning" -WorkingDirectory $root -WindowStyle Hidden -PassThru
 $base = "http://127.0.0.1:$port"
 $ok = $false
@@ -34,11 +35,13 @@ try {
   foreach ($s in $shots) {
     if ($env:SHOOT_ONLY_MISSING -and (Test-Path (Join-Path $out ($s.n + ".png")))) { continue }
     $file = Join-Path $out ($s.n + ".png")
-    Remove-Item $file -ErrorAction SilentlyContinue
-    $p = Start-Process -FilePath $edge -ArgumentList "--headless","--disable-gpu","--no-sandbox","--disable-extensions","--hide-scrollbars","--user-data-dir=$profileDir","--virtual-time-budget=8000","--screenshot=$file","--window-size=$($s.w),$($s.h)",$s.u -PassThru -WindowStyle Hidden
+    $candidate = Join-Path $profileDir ($s.n + ".png")
+    $p = Start-Process -FilePath $edge -ArgumentList "--headless","--disable-gpu","--no-sandbox","--disable-extensions","--hide-scrollbars","--user-data-dir=$profileDir","--virtual-time-budget=8000","--screenshot=$candidate","--window-size=$($s.w),$($s.h)",$s.u -PassThru -WindowStyle Hidden
     $null = $p.WaitForExit(60000)
     if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null }
-    "{0}: {1}" -f $s.n, (Test-Path $file)
+    if ($p.ExitCode -eq 0 -and (Test-Path -LiteralPath $candidate)) { Copy-Item -LiteralPath $candidate -Destination $file -Force }
+    else { throw "Screenshot failed for $($s.n). Existing image preserved." }
+    "{0}: captured" -f $s.n
   }
 } finally {
   & taskkill /PID $srv.Id /T /F 2>$null | Out-Null

@@ -1,19 +1,17 @@
-# Progress log
+# Progress
 
-| Step | Result |
+| Work | Evidence |
 |---|---|
-| Environment check | Python 3.12.2, Node 20.11.0, Git available. **The shell has no internet** (pip/npm fail with DNS errors). FastAPI, uvicorn, pytest and httpx were already installed globally. python-pptx and React are not installable. |
-| Concept | ScamLens chosen. Research was cut short by the Round 1 deadline (see RESEARCH.md, CONCEPT_SCORECARD.md). |
-| Round 1 deck | `submission-assets/SnowCode2026_NeuralNova.pptx` (10 slides, concept stage) was generated with a standard-library OOXML writer. |
-| Rules engine v0.1 | 20 signals + link checks. Dev set: 27/28 scams flagged, 0 false positives. |
-| Held-out test A, v0.1 | **70% recall, 20% FPR** (first and only independent run on that set). |
-| Rules v0.2 / v0.2.1 | Fixed the errors seen on test A: secrecy-rule bug, relative-message weight, Hindi utility reach, new signals. Fixed a Hindi negation bug. Test A then reached 100% / 3%, but it is **no longer independent**. |
-| Test set B | Written after the freeze and run once: **90% recall, 5% FPR**. |
-| JS offline engine | Ported. The parity test found one real bug: emoji length counted in UTF-16 units instead of code points. Fixed. 168/168 inputs now match the Python output. |
-| API | Validation, body cap, rate limit, security headers, no docs endpoint, no logging. |
-| UI | Check / Practice / How it works pages, EN/HI, offline banner, empty / loading / error states. Mobile overflow fixed. Narrow signal headers fixed. |
-| Tests | 59 pytest + 24 Node, all passing. |
-| Screenshots | 10 genuine screenshots taken with headless Edge. One batch accidentally captured CivicLedger on a shared port and was deleted. The script now verifies the server identity. |
-| Browser automation | DevTools-driven interaction tests could not run in the sandbox. Dropped by decision; documented in TEST_REPORT.md. |
-| Final deck | Rebuilt with real screenshots and measured results. |
-| Package | Source ZIP in `submission-assets/`. |
+| Workspace takeover | Git main started clean. Kept existing rules, datasets, application stack, historical captures and presentation filename. |
+| Application fixes | Streaming API cap, redacted validation responses, stale-check cancellation, safe form fallback, keyboard and narrow-screen improvements, scoped offline caching and test command exit handling. |
+| Automated QA | 63 pytest and 24 Node tests passed. Loopback HTTP smoke exercised six samples, both input length boundaries and the body cap. |
+| Browser QA | Interactive Edge run exercised workflow, keyboard and focus, practice, errors and fallback. Checked 360, 390 and 414 px. Captured release screenshots. Static demo reloaded offline at a project subpath and made no analysis POST. |
+| Evaluation | Reproduced all three current-rule output JSONs. Test set B scored 37/40, with two misses and one false positive. Rules and data remain frozen. |
+| Release assets | Updated 10-slide editable deck, 104-second script, submission description and pitch, deployment instructions, tests and archive checklist. |
+| External gates | Check organizer brief and PPTX in desktop PowerPoint, then approve or carry out publication and submission steps as applicable. |
+
+## Final release handoff
+
+- Re-ran the test suite and loopback smoke on the release tree. All 63 backend and 24 frontend tests passed, and all 11 expected static assets were served under the local project path. The benchmark reproduced 37/40 accuracy, 18/20 scam recall and 1/20 false positives.
+- Reviewed the current publication paths and reachable Git history for credential patterns. New public commits should use the GitHub no-reply author address from the deployment guide.
+- The sandbox denied outbound GitHub HTTPS and its CLI could not authenticate. Public links are pending verification. The deployment guide and release finalizer cover publishing, verification, adding the hyperlinks and rebuilding the submission ZIP.

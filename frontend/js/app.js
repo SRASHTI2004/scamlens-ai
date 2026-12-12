@@ -4,6 +4,8 @@ import { createEngine, InputError, MAX_CHARS } from "./engine.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const SVG_NS = "http://www.w3.org/2000/svg";
+const browserOnly = document.documentElement.dataset.mode === "browser";
+const appUrl = (path) => new URL("../" + path, import.meta.url);
 
 const state = {
   lang: "en",
@@ -11,6 +13,7 @@ const state = {
   rules: null,
   engine: null,
   last: null, // { result, text }
+  check: null,
   offline: false,
   samples: [],
   sims: [],
@@ -60,43 +63,35 @@ const catName = (c) => L(state.rules?.categories?.[c]) || c;
 /* ---------- engine loading and analysis with offline fallback ---------- */
 async function loadRules() {
   if (state.rules) return state.rules;
-  const r = await fetch("/shared/rules.json", { cache: "no-cache" });
+  const r = await fetch(appUrl("shared/rules.json"), { cache: "no-cache" });
   if (!r.ok) throw new Error("rules unavailable");
   state.rules = await r.json();
   state.engine = createEngine(state.rules);
   return state.rules;
 }
 
-async function analyzeViaServer(text) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 5000);
-  try {
-    const r = await fetch("/api/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
-      signal: ctl.signal,
-    });
-    if (r.status === 422) throw new InputError("invalid");
-    if (!r.ok) throw new Error("server " + r.status);
-    return await r.json();
-  } finally {
-    clearTimeout(timer);
-  }
+async function analyzeViaServer(text, cancellation) {
+  const r = await fetch(appUrl("api/analyze"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+    signal: AbortSignal.any([cancellation, AbortSignal.timeout(5000)]),
+  });
+  if (r.status === 422) throw new InputError("invalid");
+  if (!r.ok) throw new Error("server " + r.status);
+  return await r.json();
 }
 
-async function analyze(text) {
-  try {
-    const res = await analyzeViaServer(text);
-    setBanner(false);
-    return res;
-  } catch (e) {
-    if (e instanceof InputError) throw e;
-    await loadRules();
-    const res = state.engine.analyze(text);
-    setBanner(true);
-    return res;
+async function analyze(text, cancellation) {
+  if (!browserOnly) {
+    try {
+      return await analyzeViaServer(text, cancellation);
+    } catch (e) {
+      if (cancellation.aborted || e instanceof InputError) throw e;
+    }
   }
+  await loadRules();
+  return state.engine.analyze(text);
 }
 
 /* ---------- i18n ---------- */
@@ -109,7 +104,8 @@ function applyI18n() {
   b.setAttribute("aria-label", tr("lang_toggle"));
   updateCounter();
   renderSamples();
-  if (state.last) renderResult(state.last.result, state.last.text, false);
+  if (state.check) { $("#checkBtn").textContent = tr("btn_checking"); renderLoading(); }
+  else if (state.last) renderResult(state.last.result, state.last.text, false);
   else renderEmpty();
   renderPractice();
   renderAbout();
@@ -124,6 +120,7 @@ function setLang(l) {
 
 /* ---------- tabs ---------- */
 function showTab(name, focus = false) {
+  if (!["check", "practice", "about"].includes(name)) name = "check";
   state.tab = name;
   for (const b of document.querySelectorAll(".tabs [role=tab]")) {
     const on = b.dataset.tab === name;
@@ -159,13 +156,14 @@ function setBanner(on) {
 }
 async function retryServer() {
   try {
-    const r = await fetch("/api/health", { cache: "no-store" });
-    if (r.ok) { setBanner(false); if (state.last) await runCheck(state.last.text); return; }
+    const r = await fetch(appUrl("api/health"), { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    if (r.ok) { setBanner(false); return; }
   } catch { /* still offline */ }
   setBanner(true);
 }
 
 function renderEmpty() {
+  delete $("#results").dataset.level;
   const lens = document.createElementNS(SVG_NS, "svg");
   lens.setAttribute("viewBox", "0 0 24 24"); lens.setAttribute("class", "lens"); lens.setAttribute("aria-hidden", "true");
   lens.append(icon("low").firstChild);
@@ -176,6 +174,7 @@ function renderEmpty() {
   );
 }
 function renderLoading() {
+  delete $("#results").dataset.level;
   $("#results").replaceChildren(
     el("div", { class: "card", role: "status" },
       el("p", { class: "help", text: tr("loading") }),
@@ -186,34 +185,52 @@ function renderLoading() {
 async function runCheck(text) {
   fieldError("");
   if (!text.trim()) { fieldError(tr("err_empty")); $("#msg").focus(); return; }
-  if (Array.from(text).length > MAX_CHARS) { fieldError(tr("err_too_long", { max: MAX_CHARS })); return; }
+  if (Array.from(text).length > MAX_CHARS) { fieldError(tr("err_too_long", { max: MAX_CHARS })); $("#msg").focus(); return; }
+  state.check?.abort();
+  const check = new AbortController();
+  state.check = check;
   const btn = $("#checkBtn");
   btn.disabled = true;
   btn.textContent = tr("btn_checking");
   $("#results").setAttribute("aria-busy", "true");
   const slow = setTimeout(renderLoading, 120);
   try {
-    const result = await analyze(text);
-    clearTimeout(slow);
+    const result = await analyze(text, check.signal);
+    if (check.signal.aborted) return;
+    setBanner(!browserOnly && result.engine.location !== "server");
     state.last = { result, text };
-    renderResult(result, text, true);
+    renderResult(result, text, state.tab === "check");
   } catch (e) {
-    clearTimeout(slow);
-    if (e instanceof InputError) fieldError(text.trim() ? tr("err_too_long", { max: MAX_CHARS }) : tr("err_empty"));
-    else fieldError(tr("err_generic"));
-    if (state.last) renderResult(state.last.result, state.last.text, false); else renderEmpty();
+    if (check.signal.aborted) return;
+    state.last = null;
+    fieldError(tr("err_generic"));
+    renderEmpty();
   } finally {
-    btn.disabled = false;
-    btn.textContent = tr("btn_check");
-    $("#results").setAttribute("aria-busy", "false");
+    clearTimeout(slow);
+    if (state.check === check) finishCheck();
   }
+}
+
+function finishCheck() {
+  state.check = null;
+  $("#checkBtn").disabled = false;
+  $("#checkBtn").textContent = tr("btn_check");
+  $("#results").setAttribute("aria-busy", "false");
+}
+
+function resetCheck() {
+  state.check?.abort();
+  if (state.check) finishCheck();
+  state.last = null;
+  fieldError("");
+  renderEmpty();
 }
 
 function renderSamples() {
   const box = $("#samples");
   box.replaceChildren(...state.samples.map((s) => el("button", {
     class: "chip", type: "button", text: L(s.label),
-    onclick: () => { $("#msg").value = s.text; updateCounter(); fieldError(""); runCheck(s.text); },
+    onclick: () => { $("#msg").value = s.text; updateCounter(); resetCheck(); runCheck(s.text); },
   })));
 }
 
@@ -357,7 +374,10 @@ function focusSignal(id) {
 /* ---------- practice ---------- */
 function renderPractice() {
   const root = $("#practice");
-  if (!state.sims.length) return;
+  if (!state.sims.length) {
+    root.replaceChildren(el("h2", { class: "page-title", text: tr("practice_title") }), el("p", { role: "status", text: tr("practice_unavailable") }));
+    return;
+  }
   if (state.sim == null) {
     root.replaceChildren(
       el("h2", { class: "page-title", text: tr("practice_title") }),
@@ -384,7 +404,7 @@ function renderPractice() {
     return;
   }
   const step = sim.steps[S.step];
-  const prog = el("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(sim.steps.length), "aria-valuenow": String(S.step + 1) }, el("span"));
+  const prog = el("div", { class: "progress", role: "progressbar", "aria-label": tr("practice_title"), "aria-valuemin": "0", "aria-valuemax": String(sim.steps.length), "aria-valuenow": String(S.step + 1) }, el("span"));
   $("span", prog).style.width = ((S.step + (S.answered != null ? 1 : 0)) / sim.steps.length) * 100 + "%";
   const choices = el("ul", { class: "choices" }, step.choices.map((c, i) => {
     const answered = S.answered != null;
@@ -409,10 +429,12 @@ function renderPractice() {
 function answer(i) {
   const S = state.sim;
   const c = state.sims[S.index].steps[S.step].choices[i];
+  if (!c || S.answered != null) return;
   S.answered = i;
   if (c.safe) S.score++;
   renderPractice();
   $(".feedback")?.scrollIntoView({ block: "nearest" });
+  $("#practice .feedback + .actions button")?.focus({ preventScroll: true });
 }
 function focusPractice() { const h = $("#practice h2"); if (h) { h.tabIndex = -1; h.focus(); } }
 
@@ -426,7 +448,7 @@ function renderAbout() {
     el("td", {}, el("span", { class: "bar", style: undefined }), `${pct(e.recall)} (${e.tp}/${e.tp + e.fn})`),
     el("td", {}, el("span", { class: "bar warn" }), `${pct(e.false_positive_rate)} (${e.fp}/${e.fp + e.tn})`),
     el("td", { text: L(e.note) })));
-  const table = el("div", { class: "table-wrap" }, el("table", {},
+  const table = el("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": tr("about_eval_title") }, el("table", {},
     el("thead", {}, el("tr", {}, [tr("eval_set"), tr("eval_n") + " (scam / genuine)", tr("eval_recall"), tr("eval_fpr"), tr("eval_note_col")].map((h) => el("th", { scope: "col", text: h })))),
     el("tbody", {}, rows)));
   // bar widths via CSSOM (CSP forbids inline style attributes)
@@ -447,7 +469,7 @@ function renderAbout() {
 
 /* ---------- boot ---------- */
 async function loadJson(path, fallback) {
-  try { const r = await fetch(path); if (r.ok) return await r.json(); } catch { /* offline or missing */ }
+  try { const r = await fetch(appUrl(path)); if (r.ok) return await r.json(); } catch { /* offline or missing */ }
   return fallback;
 }
 
@@ -459,13 +481,13 @@ async function boot() {
   state.lang = lang;
 
   [state.samples, state.sims, state.evalSummary] = await Promise.all([
-    loadJson("/data/samples.json", []), loadJson("/data/simulations.json", []), loadJson("/data/eval_summary.json", []),
+    loadJson("data/samples.json", []), loadJson("data/simulations.json", []), loadJson("data/eval_summary.json", []),
   ]);
   try { await loadRules(); } catch { /* the server may be down; retried on first check */ }
 
   $("#form").addEventListener("submit", (e) => { e.preventDefault(); runCheck($("#msg").value); });
-  $("#clearBtn").addEventListener("click", () => { $("#msg").value = ""; updateCounter(); fieldError(""); state.last = null; renderEmpty(); $("#msg").focus(); });
-  $("#msg").addEventListener("input", () => { updateCounter(); if ($("#msgErr").textContent) fieldError(""); });
+  $("#clearBtn").addEventListener("click", () => { $("#msg").value = ""; updateCounter(); resetCheck(); $("#msg").focus(); });
+  $("#msg").addEventListener("input", () => { updateCounter(); resetCheck(); });
   $("#msg").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") runCheck($("#msg").value); });
   $("#langBtn").addEventListener("click", () => setLang(state.lang === "hi" ? "en" : "hi"));
   const tabs = [...document.querySelectorAll(".tabs [role=tab]")];
@@ -479,6 +501,7 @@ async function boot() {
   window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (["check", "practice", "about"].includes(h) && h !== state.tab) showTab(h); });
 
   applyI18n();
+  $("#checkBtn").disabled = false;
   showTab(["check", "practice", "about"].includes(location.hash.slice(1)) ? location.hash.slice(1) : (params.get("tab") || "check"));
 
   // deep links used for demos and automated checks: ?sample=kyc&auto=1
@@ -497,7 +520,7 @@ async function boot() {
   document.documentElement.dataset.ready = "1";
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("/sw.js").catch(() => { /* optional enhancement */ });
+    navigator.serviceWorker.register(appUrl("sw.js")).catch(() => { /* optional enhancement */ });
   }
 }
 boot();

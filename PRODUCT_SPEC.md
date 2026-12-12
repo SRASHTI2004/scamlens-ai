@@ -19,7 +19,7 @@
 8. **Report.** 1930, cybercrime.gov.in, Sanchar Saathi, and the user's bank.
 
 ## Other features (built)
-- Practice mode: 3 bilingual branching scenarios (refund collect trap, KYC link, "new number" relative) with feedback.
+- Practice mode: 3 bilingual choice-and-feedback scenarios (refund collect trap, KYC link, "new number" relative) with feedback.
 - "How it works" page: no-AI statement, privacy, limitations, and the measured evaluation with independence labels.
 - A full English/Hindi interface toggle that remembers the choice. Results re-render in the chosen language without re-analysing.
 - Offline fallback with a visible banner and a retry button.

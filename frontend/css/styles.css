@@ -174,7 +174,7 @@ mark.hl.active { outline: 3px solid var(--ink); }
 /* practice */
 .page h2.page-title { font-size: 1.6rem; margin-bottom: 6px; }
 .page .lede { color: var(--ink-2); margin-bottom: 20px; max-width: 42em; }
-.sim-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.sim-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .sim-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
 .sim-card p { color: var(--ink-2); margin-bottom: 14px; }
 .sim-card .meta { margin: 0 0 12px; }
@@ -194,7 +194,7 @@ mark.hl.active { outline: 3px solid var(--ink); }
 .progress > span { display: block; height: 100%; background: var(--brand); }
 
 /* about */
-.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-bottom: 20px; }
 .about-grid h3 { margin-bottom: 8px; font-size: 1.05rem; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; }
@@ -217,6 +217,7 @@ th { color: var(--ink-3); font-size: .78rem; text-transform: uppercase; letter-s
   .grid, .page { padding-left: 14px; padding-right: 14px; }
 }
 @media (max-width: 520px) {
+  .meter-head { flex-direction: column; gap: 3px; }
   .verdict { grid-template-columns: 1fr; text-align: left; }
   .verdict .ico { width: 44px; height: 44px; }
   .actions { flex-direction: column; }

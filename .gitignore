@@ -6,3 +6,8 @@ node_modules/
 .kiro/
 *.log
 submission-assets/*.zip
+.release-qa/
+_zipcheck/
+dist/
+.env
+.env.*

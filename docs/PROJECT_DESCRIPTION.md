@@ -1,21 +1,21 @@
-# Project description (for the submission form)
+# Submission description
 
-**Title:** ScamLens: think before you pay
+**Project** ScamLens AI
 
-**Track:** Cybersecurity & Deepfakes (scams, phishing, UPI and online fraud prevention)
+**Team** NeuralNova, Srashti Choudhary (solo)
 
-**Team:** NeuralNova, Srashti Choudhary (solo)
+**Track** Cybersecurity & Deepfakes, focused on scams and digital-payment safety
 
-**One line:** An explainable, privacy-first scam checker that shows Indian UPI users exactly which words in a message are risky, in English or Hindi, before they pay.
+<!-- public-release -->
+Public repository and live demo links are pending verification.
+<!-- /public-release -->
 
-**Short description (about 100 words):**
-Indians reported losing about ₹22,845 crore to cyber financial fraud in 2024 (Ministry of Home Affairs). ScamLens gives a second opinion at the moment of decision. Paste a suspicious SMS, WhatsApp or email message, or a link. ScamLens then:
-- marks the exact phrases behind each warning, such as a fake KYC deadline, an OTP request, a "digital arrest" threat or a UPI "enter PIN to receive money" trap
-- explains each one in English or Hindi
-- lists safe next steps and Indian reporting channels (1930, cybercrime.gov.in)
+ScamLens AI helps Indian digital-payment users assess suspicious texts and links before acting. It checks English, Hindi and Hinglish messages, highlights the phrases that triggered warnings, and offers English or Hindi explanations and safe next steps. Users can rehearse how to respond in an interactive practice simulator. The browser build uses deterministic rules, needs no account or trained model, and never opens submitted links.
 
-Links are analysed as text and never opened. It uses transparent rules, not an AI model, runs locally with an offline browser fallback, stores nothing, and never calls a message "safe".
+**Evidence** On 40 developer-written synthetic messages, the medium-or-high risk threshold produced 92.5% accuracy (37/40), 90% scam recall (18/20) and a 5% false-positive rate (1/20). Real-world accuracy is unknown.
 
-**Measured result (synthetic):** On 40 held-out synthetic messages, it flagged 18 of 20 scams and 1 of 20 genuine messages. Small synthetic test only; not real-world accuracy.
+**Concise pitch**
 
-**Built with:** Python, FastAPI, vanilla HTML/CSS/JavaScript, Node test runner. Free and open-source tools only; no paid or external APIs.
+A message says you need a UPI PIN to receive a refund. ScamLens AI marks the words that make that request risky, explains them in English or Hindi, and gives you a concrete way to verify before paying. Its rules run without paid services, and its practice scenarios let you learn common tricks before encountering them.
+
+**Tools** Python, FastAPI, Uvicorn, HTML/CSS/JavaScript, pytest and the Node test runner. Kiro assisted the original implementation and Codex assisted the takeover and verification.

@@ -1,17 +1,14 @@
-# Demo video script (about 2 minutes 30 seconds)
+# Demo narration (about 1 minute 45 seconds)
 
-Setup: run `start.bat` and open http://127.0.0.1:8000 in a desktop browser at 100% zoom. Record the screen only.
-Use the built-in example chips. Never show a real personal message, OTP or account number.
+Run `start.bat` and open http://127.0.0.1:8000. Use built-in examples throughout. Record the app window and your narration. Keep the cursor on the item you are discussing.
 
-| Time | Screen | Say (paraphrase freely) |
+| Time | On screen | Narration |
 |---|---|---|
-| 0:00–0:15 | Empty "Check a message" page | "Indians reported losing about ₹22,845 crore to cyber fraud in 2024, according to the Home Ministry. Most scams succeed in the few seconds before someone taps a link or enters a PIN. ScamLens is a second opinion for exactly that moment." |
-| 0:15–0:45 | Tap **UPI refund trap** | "This message says I'm getting a refund and asks for my UPI PIN. ScamLens shows strong warning signs and marks the exact words. The first step is plain: a UPI PIN is only for sending money, never for receiving it." Tap a highlighted phrase to open its explanation. |
-| 0:45–1:05 | Tap **KYC + blocked account**, scroll to Links | "Here the link looks like SBI but isn't an SBI domain. ScamLens never opens links. It reads the address as text and explains why it looks fake." |
-| 1:05–1:25 | Toggle **हिं**, then tap **Hindi: asks for OTP** | "Everything works in Hindi: the interface, the explanations, and Hindi or Hinglish messages." |
-| 1:25–1:45 | Toggle back to English, tap **Urgent but genuine notice** | "A genuine notice can sound urgent too. This one shows no strong warning signs. Even then, ScamLens never calls a message safe. It tells you what it can't check." |
-| 1:45–2:05 | **Practice** tab, start "The surprise refund", pick the unsafe answer | "Practice mode lets people rehearse common scams safely and learn why a choice is risky." |
-| 2:05–2:25 | **How it works** tab | "No AI model and no cloud. It uses transparent rules that run on your own machine, with a browser copy as an offline fallback. On a held-out set of 40 synthetic messages it flagged 18 of 20 scams and 1 of 20 genuine messages. These are small synthetic tests, not real-world accuracy." |
-| 2:25–2:30 | Back to Check page | "ScamLens. Think before you pay." |
+| 0:00-0:14 | Check page | "A refund message arrives and asks for your UPI PIN. You have seconds to decide what to do. I am Srashti Choudhary from NeuralNova. ScamLens AI helps you check the message before you act." |
+| 0:14-0:38 | Select **UPI refund trap**. Open a highlighted phrase and show safe actions. | "This example shows strong warning signs. Select a marked phrase to open the reason behind it. The safe next step is specific to the message. A UPI PIN authorizes a payment. Verify the transaction in your payment app." |
+| 0:38-0:51 | Select **KYC + blocked account**. Scroll to link findings. | "ScamLens reads the address as text and spots that the brand and domain do not match. The page never opens the suspicious link." |
+| 0:51-1:03 | Switch to Hindi and select the Hindi OTP example. | "Users can switch the interface and explanations to Hindi. The checker also handles common Hinglish wording." |
+| 1:03-1:17 | Return to English. Select **Urgent but genuine notice**, then open **Practice**. | "An urgent message can be genuine. This example shows no strong warning signs, with a reminder that the result is no guarantee. Practice gives users feedback before they make the same choice in real life." |
+| 1:17-1:44 | Open the refund scenario, pick a choice, then show **How it works**. | "One set of transparent rules powers the Python API and the browser. On 40 developer-written synthetic messages, it flagged 18 of 20 scams and one of 20 genuine messages. Real-world accuracy is unknown. Our goal is to help people pause, understand the warning, and verify independently before paying." |
 
-Do not claim real-world accuracy, deepfake detection or screenshot reading. Those are not built.
+If recording the static demo, say "This version does all checks inside the browser." Only use that line when the browser-mode build is open.

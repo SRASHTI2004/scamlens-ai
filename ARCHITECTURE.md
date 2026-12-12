@@ -37,11 +37,12 @@ The browser engine keeps the tool working if the local server is down. The Node 
 
 ## Security controls
 - Input validation is done in Pydantic and again in the engine.
-- The request body is capped before parsing, and there is a per-IP rate limit.
+- The stream is capped at 32 KB before JSON parsing. Validation errors contain a fixed code. The per-IP rate limiter is in memory and applies to the local API.
 - CSP is `default-src 'self'` with no inline scripts or styles. Clickjacking (`frame-ancestors 'none'`, `X-Frame-Options`) and MIME sniffing (`nosniff`) are blocked.
 - The UI writes text only through `textContent` or text nodes. A test forbids `innerHTML`, `eval` and inline handlers.
 - No third-party requests, fonts, analytics or CDNs. A test checks the sources.
 - No persistence of message text on the server or in the browser.
 
-## Not done
-No HTTPS (it serves localhost only), no authentication (none needed for a local single-user tool) and no deployment.
+## Public demo build
+
+The published configuration is a static demo. It loads the existing browser engine and never sends analysis requests. URL resolution and the service worker use the deployment subpath. The local FastAPI app remains available on loopback. See [deployment instructions](docs/DEPLOYMENT.md).

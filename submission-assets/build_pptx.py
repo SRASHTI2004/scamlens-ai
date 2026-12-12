@@ -1,7 +1,7 @@
 """Builds an editable PPTX with only the standard library (python-pptx is not installable offline).
 Run: python submission-assets/build_pptx.py
 """
-import zipfile, pathlib, struct
+import os, pathlib, struct, zipfile
 from xml.sax.saxutils import escape
 
 EMU = 914400
@@ -78,29 +78,30 @@ class Slide:
             f'<p:spPr><a:xfrm><a:off x="{e(x)}" y="{e(y)}"/><a:ext cx="{e(w)}" cy="{e(h)}"/></a:xfrm></p:spPr>'
             f'<p:txBody><a:bodyPr anchor="ctr"><a:normAutofit/></a:bodyPr><a:lstStyle/>{para(text, size, True, WHITE, space=0)}</p:txBody></p:sp>')
 
-    def pic(self, path, x, y, w, h, descr):
+    def pic(self, path, x, y, w, h, descr, top=0):
         """Places a PNG scaled to width w and cropped from the bottom to fill height h (keeps aspect ratio)."""
         data = pathlib.Path(path).read_bytes()
         iw, ih = struct.unpack(">II", data[16:24])
+        crop_t = round(top * 100000)
         box_ratio = h / w
         vis_h = iw * box_ratio
         crop_b = 0
-        if vis_h < ih:
-            crop_b = int(round((1 - vis_h / ih) * 100000))
+        if vis_h < ih * (1 - top):
+            crop_b = round((1 - top - vis_h / ih) * 100000)
         else:
-            h = w * ih / iw
+            h = w * ih * (1 - top) / iw
         self.images.append(data)
         rid = f"rId{len(self.images) + 1}"
         i = self._id()
         self.box(x - 0.04, y - 0.04, w + 0.08, h + 0.08, "2B4A6B", name="Frame")
         self.shapes.append(
             f'<p:pic><p:nvPicPr><p:cNvPr id="{i}" name="Picture {i}" descr="{escape(descr)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr>'
-            f'<p:blipFill><a:blip r:embed="{rid}"/><a:srcRect b="{crop_b}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
+            f'<p:blipFill><a:blip r:embed="{rid}"/><a:srcRect t="{crop_t}" b="{crop_b}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
             f'<p:spPr><a:xfrm><a:off x="{e(x)}" y="{e(y)}"/><a:ext cx="{e(w)}" cy="{e(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>')
 
     def footer(self):
         self.box(0.6, 7.0, 9, 0.35, None,
-                 [para("NeuralNova  |  Snow Code 2026  |  ScamLens AI  |  Snow Code 2026 submission", 11, False, MUTED, space=0)],
+                 [para("NeuralNova  |  Snow Code 2026", 11, False, MUTED, space=0)],
                  name="Footer")
 
     def xml(self):
@@ -182,7 +183,8 @@ core = (HDR + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/pa
 app = HDR + '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Office PowerPoint</Application></Properties>'
 
 out = pathlib.Path(__file__).parent / "SnowCode2026_NeuralNova.pptx"
-with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+candidate = out.with_suffix(".tmp")
+with zipfile.ZipFile(candidate, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("[Content_Types].xml", ct)
     z.writestr("_rels/.rels", rels([
         ("rId1", REL + "/officeDocument", "ppt/presentation.xml"),
@@ -208,4 +210,5 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr(f"ppt/media/{name}", img)
             items.append((f"rId{k+2}", REL + "/image", f"../media/{name}"))
         z.writestr(f"ppt/slides/_rels/slide{i+1}.xml.rels", rels(items))
+os.replace(candidate, out)
 print("wrote", out, n, "slides")

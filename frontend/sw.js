@@ -1,25 +1,36 @@
-// Network-first with cache fallback so the page and the offline rules engine keep working if the local server stops.
-// API calls are never cached. No message text is ever stored by this worker.
-const CACHE = "scamlens-v1";
+// The static shell contains no analysis input. API requests always bypass this worker.
+const SCOPE = self.registration.scope;
+const CACHE_PREFIX = 'scamlens-' + SCOPE + '-';
+const CACHE = CACHE_PREFIX + 'v2';
 const SHELL = [
-  "/", "/index.html", "/favicon.svg", "/css/styles.css",
-  "/js/app.js", "/js/engine.js", "/js/i18n.js", "/js/render.js",
-  "/shared/rules.json", "/data/samples.json", "/data/simulations.json", "/data/eval_summary.json",
-];
+  './', 'index.html', 'favicon.svg', 'css/styles.css',
+  'js/app.js', 'js/engine.js', 'js/i18n.js', 'js/render.js',
+  'shared/rules.json', 'data/samples.json', 'data/simulations.json', 'data/eval_summary.json',
+].map((path) => new URL(path, SCOPE).href);
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys
+    .filter((key) => (SCOPE === new URL('/', SCOPE).href && key === 'scamlens-v1') || (key.startsWith(CACHE_PREFIX) && key !== CACHE))
+    .map((key) => caches.delete(key)))).then(() => self.clients.claim()));
 });
-self.addEventListener("fetch", (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/api/")) return;
-  e.respondWith(
-    fetch(e.request).then((r) => {
-      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
-      return r;
-    }).catch(() => caches.match(e.request)),
-  );
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(SCOPE)) return;
+  const url = new URL(request.url);
+  url.search = '';
+  const key = url.href;
+  if (!SHELL.includes(key)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const response = await fetch(request);
+      if (response.ok) await cache.put(key, response.clone()).catch(() => {});
+      return response;
+    } catch {
+      return (await cache.match(key)) ?? Response.error();
+    }
+  })());
 });
