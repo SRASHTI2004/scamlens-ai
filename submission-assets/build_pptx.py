@@ -1,7 +1,7 @@
 """Builds an editable PPTX with only the standard library (python-pptx is not installable offline).
 Run: python submission-assets/build_pptx.py
 """
-import zipfile, pathlib
+import zipfile, pathlib, struct
 from xml.sax.saxutils import escape
 
 EMU = 914400
@@ -32,6 +32,7 @@ def para(text, size=18, bold=False, color=WHITE, align="l", bullet=False, space=
 class Slide:
     def __init__(self, title=None, notes=None):
         self.shapes = []
+        self.images = []
         self.n = 1
         if title:
             self.title(title)
@@ -70,9 +71,36 @@ class Slide:
         ps = [para(head, 18, True, accent, space=0)] + [para(t, size, False, WHITE, bullet=bullets) for t in lines]
         self.box(x + 0.15, y + 0.05, w - 0.25, h - 0.1, None, ps, name="Card text")
 
+    def title_at(self, text, x, y, w, h, size):
+        i = self._id()
+        self.shapes.append(
+            f'<p:sp><p:nvSpPr><p:cNvPr id="{i}" name="Title {i}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>'
+            f'<p:spPr><a:xfrm><a:off x="{e(x)}" y="{e(y)}"/><a:ext cx="{e(w)}" cy="{e(h)}"/></a:xfrm></p:spPr>'
+            f'<p:txBody><a:bodyPr anchor="ctr"><a:normAutofit/></a:bodyPr><a:lstStyle/>{para(text, size, True, WHITE, space=0)}</p:txBody></p:sp>')
+
+    def pic(self, path, x, y, w, h, descr):
+        """Places a PNG scaled to width w and cropped from the bottom to fill height h (keeps aspect ratio)."""
+        data = pathlib.Path(path).read_bytes()
+        iw, ih = struct.unpack(">II", data[16:24])
+        box_ratio = h / w
+        vis_h = iw * box_ratio
+        crop_b = 0
+        if vis_h < ih:
+            crop_b = int(round((1 - vis_h / ih) * 100000))
+        else:
+            h = w * ih / iw
+        self.images.append(data)
+        rid = f"rId{len(self.images) + 1}"
+        i = self._id()
+        self.box(x - 0.04, y - 0.04, w + 0.08, h + 0.08, "2B4A6B", name="Frame")
+        self.shapes.append(
+            f'<p:pic><p:nvPicPr><p:cNvPr id="{i}" name="Picture {i}" descr="{escape(descr)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr>'
+            f'<p:blipFill><a:blip r:embed="{rid}"/><a:srcRect b="{crop_b}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
+            f'<p:spPr><a:xfrm><a:off x="{e(x)}" y="{e(y)}"/><a:ext cx="{e(w)}" cy="{e(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>')
+
     def footer(self):
         self.box(0.6, 7.0, 9, 0.35, None,
-                 [para("NeuralNova  |  Snow Code 2026  |  ScamLens AI  |  Round 1 concept submission", 11, False, MUTED, space=0)],
+                 [para("NeuralNova  |  Snow Code 2026  |  ScamLens AI  |  Snow Code 2026 submission", 11, False, MUTED, space=0)],
                  name="Footer")
 
     def xml(self):
@@ -83,162 +111,7 @@ class Slide:
                 f'{"".join(self.shapes)}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>')
 
 
-slides = []
-
-# 1 Title
-s = Slide(); slides.append(s)
-s.box(0, 0, 0.35, 7.5, TEAL, name="Side band")
-s.box(0.9, 1.2, 9, 0.5, None, [para("SNOW CODE 2026  |  CYBERSECURITY & DEEPFAKES TRACK", 16, True, TEAL, space=0)], name="Kicker")
-i = s._id()
-s.shapes.append(
-    f'<p:sp><p:nvSpPr><p:cNvPr id="{i}" name="Title {i}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>'
-    f'<p:spPr><a:xfrm><a:off x="{e(0.9)}" y="{e(1.8)}"/><a:ext cx="{e(11)}" cy="{e(1.4)}"/></a:xfrm></p:spPr>'
-    f'<p:txBody><a:bodyPr anchor="ctr"><a:normAutofit/></a:bodyPr><a:lstStyle/>{para("ScamLens AI", 60, True, WHITE, space=0)}</p:txBody></p:sp>')
-s.box(0.9, 3.3, 11, 1.2, None, [
-    para("Think before you pay.", 30, True, TEAL, space=0),
-    para("An explainable, privacy-first scam checker for Indian digital-payment users.", 20, False, WHITE)], name="Tagline")
-s.box(0.9, 5.4, 11, 1.2, None, [
-    para("Team NeuralNova  |  Srashti Choudhary (solo)  |  GitHub: SRASHTI2004", 16, False, MUTED, space=0),
-    para("Status: Round 1 concept deck. Prototype is under development; no working demo or accuracy results yet.", 14, False, AMBER)], name="Team")
-
-# 2 Problem
-s = Slide("The problem: scams succeed in the moments before a payment"); slides.append(s)
-s.box(0.6, 1.6, 4.3, 2.4, PANEL, [
-    para("Rs 22,845 crore", 38, True, RED, space=0),
-    para("reported lost to cyber financial fraud in India in 2024, up 206% from Rs 7,465 crore in 2023", 15, False, WHITE)], name="Stat 1", anchor="ctr")
-s.box(5.1, 1.6, 3.6, 2.4, PANEL, [
-    para("36 lakh+", 38, True, AMBER, space=0),
-    para("financial cybercrime complaints received in 2024", 15, False, WHITE)], name="Stat 2", anchor="ctr")
-s.box(8.9, 1.6, 3.8, 2.4, PANEL, [
-    para("Source", 14, True, TEAL, space=0),
-    para("Ministry of Home Affairs reply to Lok Sabha (July 2025), as reported by Times of India and Economic Times", 13, False, MUTED)], name="Source", anchor="ctr")
-s.card(0.6, 4.3, 6.0, 2.5, "What victims face", [
-    "Urgent SMS, WhatsApp and email: 'account blocked', 'KYC expiring'",
-    "Impersonation of banks, courier firms, government and relatives",
-    "Collect requests disguised as refunds or prizes"], RED)
-s.card(6.8, 4.3, 5.9, 2.5, "Why it is hard", [
-    "Scams are written in English, Hindi and Hinglish",
-    "Users decide in seconds, under pressure",
-    "Most tools say 'suspicious' without saying why"], AMBER)
-
-# 3 Solution
-s = Slide("Proposed solution: ScamLens AI"); slides.append(s)
-s.box(0.6, 1.6, 12.1, 0.9, None, [para(
-    "Paste a suspicious message or link and get a clear risk level, the exact phrases that triggered it, and safe next steps, in English or Hindi.",
-    19, False, WHITE, space=0)], name="Summary")
-s.card(0.6, 2.7, 3.9, 3.0, "1. Check", ["Paste SMS, WhatsApp or email text", "Optional link analysis without opening it", "Runs locally on your own machine"], TEAL)
-s.card(4.7, 2.7, 3.9, 3.0, "2. Understand", ["Risk level with stated uncertainty", "Highlighted evidence in the message", "Plain-language reasons"], AMBER)
-s.card(8.8, 2.7, 3.9, 3.0, "3. Act safely", ["Verify through official channels", "Where to report in India", "Practice with scam simulations"], RED)
-s.box(0.6, 5.95, 12.1, 0.9, PANEL, [para(
-    "Design rule: ScamLens never says a message, sender, payment or website is 'safe'. The lowest result is 'no strong warning signs found'.",
-    16, True, TEAL, space=0)], name="Rule", anchor="ctr")
-
-# 4 Innovation
-s = Slide("Key innovations and differentiation"); slides.append(s)
-s.card(0.6, 1.6, 6.0, 2.5, "Explainable by design", [
-    "Every score is built from named, inspectable signals",
-    "Evidence is highlighted in the original text",
-    "Urgency, impersonation, payment pressure, secrecy"], TEAL)
-s.card(6.8, 1.6, 5.9, 2.5, "India-specific and bilingual", [
-    "UPI collect-request and refund-trap patterns",
-    "English, Hindi and mixed-script messages",
-    "Reporting guidance for Indian channels"], AMBER)
-s.card(0.6, 4.3, 6.0, 2.5, "Privacy-preserving", [
-    "Analysis runs locally; no cloud AI required",
-    "Links are scored from their text only, never visited",
-    "Never asks for OTP, UPI PIN or credentials"], TEAL)
-s.card(6.8, 4.3, 5.9, 2.5, "Where it differs from existing tools", [
-    "Google Messages: on-device ML, but sends URLs to Google to check; Scam Detection has regional and device limits",
-    "ScamLens adds an explanation and a teaching layer"], RED, size=14)
-
-# 5 Users
-s = Slide("Target users"); slides.append(s)
-s.card(0.6, 1.6, 3.9, 2.6, "UPI-first users", ["First-time and low-experience digital payment users", "Often receive collect requests and KYC scares"], TEAL)
-s.card(4.7, 1.6, 3.9, 2.6, "Families and seniors", ["Relatives who forward 'is this real?' messages", "Prefer Hindi and simple wording"], AMBER)
-s.card(8.8, 1.6, 3.9, 2.6, "Students and gig workers", ["Targets of fake job, loan and refund offers", "Limited tolerance for lost money"], RED)
-s.box(0.6, 4.5, 12.1, 2.2, PANEL, [
-    para("Who it is not for", 18, True, TEAL, space=0),
-    para("ScamLens is a decision aid, not a replacement for a bank, the police or cybercrime.gov.in. It does not block payments or monitor a phone.", 16, False, WHITE),
-    para("It is not production-grade fraud detection.", 16, True, AMBER)], name="Scope", anchor="ctr")
-
-# 6 Workflow
-s = Slide("Product workflow: one clear journey"); slides.append(s)
-steps = [("1  Paste", "Message text or link, English or Hindi"), ("2  Analyze", "Local rules and link checks run on-device"),
-         ("3  See why", "Risk level, highlighted evidence, uncertainty"), ("4  Verify", "Safe steps: official app, helpline, report"),
-         ("5  Practice", "Scam simulations to build habits")]
-x = 0.6
-for k, (h, d) in enumerate(steps):
-    col = [TEAL, TEAL, AMBER, RED, TEAL][k]
-    s.box(x, 2.0, 2.25, 2.9, PANEL, [para(h, 20, True, col, space=0), para(d, 15, False, WHITE, space=10)], name="Step", line=col)
-    if k < 4:
-        s.box(x + 2.27, 3.25, 0.2, 0.4, MUTED, geom="rightArrow", name="Arrow")
-    x += 2.45
-s.box(0.6, 5.3, 12.1, 1.4, None, [
-    para("Example risk levels: Strong warning signs  |  Some warning signs  |  No strong warning signs found (not a safety guarantee)", 16, False, MUTED, space=0),
-    para("Planned, not yet built. Screenshot upload with OCR is a stretch goal and depends on a free local OCR option.", 14, False, AMBER)], name="Note")
-
-# 7 Architecture
-s = Slide("Architecture (planned design)"); slides.append(s)
-s.box(0.6, 1.7, 2.6, 1.6, PANEL, [para("Web UI", 18, True, TEAL, space=0), para("Responsive, accessible, EN/HI toggle", 14)], name="UI", line=TEAL)
-s.box(3.4, 2.3, 0.35, 0.4, MUTED, geom="rightArrow", name="Arrow")
-s.box(3.95, 1.7, 2.6, 1.6, PANEL, [para("FastAPI", 18, True, TEAL, space=0), para("Validation, size limits, no message logging", 14)], name="API", line=TEAL)
-s.box(6.75, 2.3, 0.35, 0.4, MUTED, geom="rightArrow", name="Arrow")
-s.box(7.3, 1.7, 2.6, 1.6, PANEL, [para("Analysis engine", 18, True, AMBER, space=0), para("Signals, weights, evidence spans", 14)], name="Engine", line=AMBER)
-s.box(10.1, 2.3, 0.35, 0.4, MUTED, geom="rightArrow", name="Arrow")
-s.box(10.65, 1.7, 2.05, 1.6, PANEL, [para("Report", 18, True, TEAL, space=0), para("Risk, evidence, actions", 14)], name="Report", line=TEAL)
-s.card(0.6, 3.7, 4.0, 3.1, "Deterministic signals", ["Urgency and threat phrases", "Impersonation and KYC lures", "UPI collect / refund traps", "Link lexical checks (no fetch)"], AMBER, size=14)
-s.card(4.8, 3.7, 3.8, 3.1, "Optional lightweight ML", ["Small local text classifier", "Trained on synthetic data only", "Labeled separately from rules"], TEAL, size=14)
-s.card(8.8, 3.7, 3.9, 3.1, "Safeguards", ["Offline fallback is the rules engine", "Input validation and rate limits", "No OTP, PIN or credential fields"], RED, size=14)
-
-# 8 Tech stack
-s = Slide("Technology stack"); slides.append(s)
-rows = [("Backend", "Python 3.12, FastAPI, Pydantic", "Available locally"),
-        ("Frontend", "Dependency-free HTML, CSS and JavaScript", "Planned; React/TypeScript not installable offline"),
-        ("Analysis", "Transparent rules + small scikit-learn model", "Planned"),
-        ("Storage", "SQLite, opt-in only", "Planned"),
-        ("Testing", "pytest, Node built-in test runner, labeled synthetic dataset", "Planned"),
-        ("Cost", "Free and open-source tools only; no paid APIs", "Constraint")]
-y = 1.65
-for a, b, c in rows:
-    s.box(0.6, y, 2.3, 0.75, PANEL, [para(a, 17, True, TEAL, space=0)], name="Layer", anchor="ctr")
-    s.box(3.0, y, 5.8, 0.75, PANEL, [para(b, 16, False, WHITE, space=0)], name="Tech", anchor="ctr")
-    s.box(8.9, y, 3.8, 0.75, PANEL, [para(c, 14, False, AMBER if c.startswith("Planned") else MUTED, space=0)], name="Status", anchor="ctr")
-    y += 0.85
-s.box(0.6, 6.75, 12.1, 0.3, None, [para("AI vs rules: the rules engine is deterministic analysis. Any ML component will be labeled as such in the product.", 12, False, MUTED, space=0)], name="Note")
-
-# 9 Progress
-s = Slide("Current progress (honest status)"); slides.append(s)
-s.card(0.6, 1.6, 6.0, 3.2, "Done", [
-    "Problem research with sourced Indian fraud statistics",
-    "Review of existing scam-detection tools",
-    "Concept direction chosen: explainable UPI scam checker",
-    "Git repository and project workspace initialized",
-    "Python 3.12, FastAPI and pytest verified locally"], TEAL, size=15)
-s.card(6.8, 1.6, 5.9, 3.2, "Not yet built", [
-    "Analysis engine and API",
-    "User interface and screenshots",
-    "Labeled evaluation dataset and measured results",
-    "Automated test suite"], RED, size=15)
-s.box(0.6, 5.1, 12.1, 1.7, PANEL, [
-    para("No working demo, screenshots or accuracy figures exist yet, so none are shown in this deck.", 17, True, AMBER, space=0),
-    para("Next: build the analysis engine, test on a labeled synthetic dataset, then the paste-and-check interface with Hindi support.", 15, False, WHITE, space=8)],
-    name="Status", anchor="ctr")
-
-# 10 Impact
-s = Slide("Expected impact and responsible limits"); slides.append(s)
-s.card(0.6, 1.6, 6.0, 2.7, "Expected impact (goals, not results)", [
-    "Slow down a rushed payment with a clear second opinion",
-    "Teach users to recognize recurring scam tactics",
-    "Reduce 'is this real?' guesswork for non-technical users"], TEAL)
-s.card(6.8, 1.6, 5.9, 2.7, "Roadmap", [
-    "Core checker, Hindi and English",
-    "Scam-awareness simulations",
-    "Local OCR for screenshots, if feasible",
-    "Regional languages"], AMBER)
-s.card(0.6, 4.5, 12.1, 2.3, "Honest limitations", [
-    "Heuristic and synthetic-data based; it can miss scams and flag legitimate messages",
-    "Accuracy will be reported only from measured tests on a labeled synthetic set, and is not production-grade",
-    "No deepfake detection claims. Sources: MHA via Times of India / Economic Times (2025); Google Messages and Scam Detection help pages"], RED, size=15)
+exec(compile((pathlib.Path(__file__).parent / "slides_final.py").read_text(encoding="utf-8"), "slides_final.py", "exec"))
 
 
 # ---------- package ----------
@@ -293,7 +166,7 @@ pres = (f'{HDR}<p:presentation {NS}><p:sldMasterIdLst><p:sldMasterId id="2147483
         f'</p:sldIdLst><p:sldSz cx="{e(W)}" cy="{e(H)}"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>')
 
 ct = (HDR + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>'
       '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>'
       '<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>'
       '<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>'
@@ -329,5 +202,10 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("ppt/theme/theme1.xml", theme())
     for i, sl in enumerate(slides):
         z.writestr(f"ppt/slides/slide{i+1}.xml", sl.xml())
-        z.writestr(f"ppt/slides/_rels/slide{i+1}.xml.rels", rels([("rId1", REL + "/slideLayout", "../slideLayouts/slideLayout1.xml")]))
+        items = [("rId1", REL + "/slideLayout", "../slideLayouts/slideLayout1.xml")]
+        for k, img in enumerate(sl.images):
+            name = f"image_s{i+1}_{k+1}.png"
+            z.writestr(f"ppt/media/{name}", img)
+            items.append((f"rId{k+2}", REL + "/image", f"../media/{name}"))
+        z.writestr(f"ppt/slides/_rels/slide{i+1}.xml.rels", rels(items))
 print("wrote", out, n, "slides")

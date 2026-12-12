@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="420" fill="#0B1F33"/>
+  <text x="30" y="40" fill="#fff" font-size="22" font-weight="700">ScamLens architecture (local, offline, zero cost)</text>
+  <g font-size="14" fill="#fff">
+    <rect x="30" y="70" width="280" height="250" rx="14" fill="#13304D" stroke="#2DD4BF" stroke-width="2"/>
+    <text x="50" y="100" font-weight="700" fill="#2DD4BF">Browser</text>
+    <text x="50" y="128">UI: paste, verdict, evidence</text>
+    <text x="50" y="152">English / Hindi interface</text>
+    <text x="50" y="176">Practice scenarios</text>
+    <rect x="45" y="196" width="250" height="56" rx="10" fill="#0B1F33" stroke="#F5A524"/>
+    <text x="60" y="220" font-weight="700" fill="#F5A524">engine.js (offline fallback)</text>
+    <text x="60" y="241" font-size="12">identical output, parity-tested</text>
+    <text x="50" y="290" font-size="12" fill="#A9BCD0">textContent only, strict CSP,</text>
+    <text x="50" y="308" font-size="12" fill="#A9BCD0">no third-party requests</text>
+
+    <rect x="400" y="70" width="250" height="250" rx="14" fill="#13304D" stroke="#2DD4BF" stroke-width="2"/>
+    <text x="420" y="100" font-weight="700" fill="#2DD4BF">FastAPI (127.0.0.1)</text>
+    <text x="420" y="128">POST /api/analyze</text>
+    <text x="420" y="152">5,000 char / 32 KB caps</text>
+    <text x="420" y="176">60 requests/min per IP</text>
+    <text x="420" y="200">security headers, no-store</text>
+    <text x="420" y="224">message text never logged</text>
+    <rect x="415" y="244" width="220" height="56" rx="10" fill="#0B1F33" stroke="#F5A524"/>
+    <text x="430" y="268" font-weight="700" fill="#F5A524">engine.py + urls.py</text>
+    <text x="430" y="289" font-size="12">rules, noisy-OR score, spans</text>
+
+    <rect x="730" y="70" width="200" height="250" rx="14" fill="#13304D" stroke="#E5484D" stroke-width="2"/>
+    <text x="750" y="100" font-weight="700" fill="#E5484D">shared/rules.json</text>
+    <text x="750" y="128">24 text signals</text>
+    <text x="750" y="152">4 mitigators</text>
+    <text x="750" y="176">12 link checks</text>
+    <text x="750" y="200">19 brands + official</text>
+    <text x="750" y="224">domains</text>
+    <text x="750" y="248">EN + HI explanations</text>
+    <text x="750" y="290" font-size="12" fill="#A9BCD0">single source of truth</text>
+  </g>
+  <g stroke="#A9BCD0" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M310 150 H395"/>
+    <path d="M400 190 H315"/>
+    <path d="M650 270 H725"/>
+    <path d="M830 320 V370 H170 V325"/>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A9BCD0"/></marker></defs>
+  <g font-size="12" fill="#A9BCD0">
+    <text x="318" y="142">text</text>
+    <text x="318" y="208">JSON result</text>
+    <text x="300" y="390">browser loads the same rules for offline mode</text>
+  </g>
+  <text x="30" y="412" font-size="12" fill="#A9BCD0">Links are parsed as text only. No URL is fetched, resolved or sent anywhere.</text>
+</svg>

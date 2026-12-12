@@ -1,0 +1,8 @@
+# Versions verified on the development machine (Python 3.12.2, Windows 11)
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.14.4
+starlette==0.41.3
+# tests only
+pytest==8.3.4
+httpx==0.28.1

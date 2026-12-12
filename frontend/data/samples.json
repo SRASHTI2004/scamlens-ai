@@ -1,0 +1,42 @@
+[
+  {
+    "id": "kyc",
+    "label": { "en": "KYC + blocked account", "hi": "केवाईसी + खाता बंद" },
+    "text": "Dear SBI customer, your account will be blocked today. Update your KYC immediately: http://sbi-kyc-update.xyz/verify"
+  },
+  {
+    "id": "refund",
+    "label": { "en": "UPI refund trap", "hi": "यूपीआई रिफंड जाल" },
+    "text": "Refund of Rs 4,999 initiated. To receive money enter your UPI PIN in the collect request we sent you."
+  },
+  {
+    "id": "hindi_otp",
+    "label": { "en": "Hindi: asks for OTP", "hi": "हिंदी: ओटीपी मांगना" },
+    "text": "प्रिय ग्राहक, आपका केवाईसी अपडेट बाकी है। 24 घंटे में अपडेट न करने पर खाता बंद हो जाएगा। अपना ओटीपी हमें बताएं।"
+  },
+  {
+    "id": "hinglish",
+    "label": { "en": "Hinglish: new number", "hi": "हिंग्लिश: नया नंबर" },
+    "text": "Papa, mera naya number hai. Phone toot gaya. Abhi 20000 bhejo urgent hai, kisi ko mat batana."
+  },
+  {
+    "id": "courier",
+    "label": { "en": "Courier fee link", "hi": "कूरियर शुल्क लिंक" },
+    "text": "Your parcel is held at customs. Pay Rs 49 redelivery fee: https://indiapost-redelivery.click/track"
+  },
+  {
+    "id": "arrest",
+    "label": { "en": "Digital arrest threat", "hi": "डिजिटल अरेस्ट धमकी" },
+    "text": "CBI officer here. A case has been registered against your Aadhaar for money laundering. Do not disconnect the call and do not tell anyone. Digital arrest in 2 hours unless you transfer the verification amount."
+  },
+  {
+    "id": "legit_otp",
+    "label": { "en": "Genuine OTP message", "hi": "असली ओटीपी संदेश" },
+    "text": "SBI: Your OTP is 654321 for transaction of Rs 2,000 at Amazon. Never share OTP, bank never asks for it."
+  },
+  {
+    "id": "legit_urgent",
+    "label": { "en": "Urgent but genuine notice", "hi": "जल्दी वाली पर असली सूचना" },
+    "text": "Urgent: your electricity meter reading visit is scheduled tomorrow between 10 am and 1 pm. Please keep access clear."
+  }
+]

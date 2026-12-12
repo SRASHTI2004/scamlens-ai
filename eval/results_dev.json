@@ -421,7 +421,7 @@
       "lang": "en",
       "note": "Wrong transfer return request (no obvious keywords)",
       "level": "high",
-      "score": 62,
+      "score": 63,
       "signals": [
         "urgency",
         "misdirected_payment"

@@ -1,0 +1,212 @@
+[
+  {
+    "name": {
+      "en": "Test set A, first run",
+      "hi": "परीक्षण सेट A, पहली बार"
+    },
+    "id": "test_v01",
+    "dataset": "eval_test.json",
+    "rules_version": "0.1.0",
+    "n": 60,
+    "scams": 30,
+    "legit": 30,
+    "recall": 0.7,
+    "false_positive_rate": 0.2,
+    "precision": 0.7777777777777778,
+    "accuracy": 0.75,
+    "tp": 21,
+    "fn": 9,
+    "fp": 6,
+    "tn": 24,
+    "high_only_recall": 0.5,
+    "high_only_fpr": 0.0,
+    "independent": true,
+    "note": {
+      "en": "Held-out when written. Rules had not been changed in response to it.",
+      "hi": "लिखते समय अनदेखा सेट। नियम इसके आधार पर बदले नहीं गए थे।"
+    },
+    "errors": [
+      {
+        "id": "t06",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t10",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t13",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t14",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t16",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t18",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t25",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t26",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t29",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "t41",
+        "label": "legit",
+        "level": "medium"
+      },
+      {
+        "id": "t44",
+        "label": "legit",
+        "level": "medium"
+      },
+      {
+        "id": "t49",
+        "label": "legit",
+        "level": "medium"
+      },
+      {
+        "id": "t52",
+        "label": "legit",
+        "level": "medium"
+      },
+      {
+        "id": "t56",
+        "label": "legit",
+        "level": "medium"
+      },
+      {
+        "id": "t58",
+        "label": "legit",
+        "level": "medium"
+      }
+    ]
+  },
+  {
+    "name": {
+      "en": "Dev set (used to write rules)",
+      "hi": "डेव सेट (नियम लिखने में प्रयुक्त)"
+    },
+    "id": "dev",
+    "dataset": "eval_dev.json",
+    "rules_version": "0.2.1",
+    "n": 56,
+    "scams": 28,
+    "legit": 28,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0,
+    "accuracy": 1.0,
+    "tp": 28,
+    "fn": 0,
+    "fp": 0,
+    "tn": 28,
+    "high_only_recall": 0.9285714285714286,
+    "high_only_fpr": 0.0,
+    "independent": false,
+    "note": {
+      "en": "Used while writing the rules. Not independent, so it overstates quality.",
+      "hi": "नियम लिखते समय इस्तेमाल हुआ। स्वतंत्र नहीं, इसलिए गुणवत्ता बढ़ा-चढ़ाकर दिखाता है।"
+    },
+    "errors": []
+  },
+  {
+    "name": {
+      "en": "Test set A, after fixes",
+      "hi": "परीक्षण सेट A, सुधार के बाद"
+    },
+    "id": "test_v02",
+    "dataset": "eval_test.json",
+    "rules_version": "0.2.1",
+    "n": 60,
+    "scams": 30,
+    "legit": 30,
+    "recall": 1.0,
+    "false_positive_rate": 0.03333333333333333,
+    "precision": 0.967741935483871,
+    "accuracy": 0.9833333333333333,
+    "tp": 30,
+    "fn": 0,
+    "fp": 1,
+    "tn": 29,
+    "high_only_recall": 0.5666666666666667,
+    "high_only_fpr": 0.0,
+    "independent": false,
+    "note": {
+      "en": "Rules were then fixed using this set's errors. Not independent any more.",
+      "hi": "फिर इसकी गलतियों से नियम सुधारे गए। अब स्वतंत्र नहीं।"
+    },
+    "errors": [
+      {
+        "id": "t52",
+        "label": "legit",
+        "level": "medium"
+      }
+    ]
+  },
+  {
+    "name": {
+      "en": "Test set B, unseen",
+      "hi": "परीक्षण सेट B, अनदेखा"
+    },
+    "id": "test2",
+    "dataset": "eval_test2.json",
+    "rules_version": "0.2.1",
+    "n": 40,
+    "scams": 20,
+    "legit": 20,
+    "recall": 0.9,
+    "false_positive_rate": 0.05,
+    "precision": 0.9473684210526315,
+    "accuracy": 0.925,
+    "tp": 18,
+    "fn": 2,
+    "fp": 1,
+    "tn": 19,
+    "high_only_recall": 0.55,
+    "high_only_fpr": 0.0,
+    "independent": true,
+    "note": {
+      "en": "Written after the rules were frozen and run once. The most honest number here.",
+      "hi": "नियम स्थिर होने के बाद लिखा और एक बार चलाया। यहां सबसे ईमानदार संख्या।"
+    },
+    "errors": [
+      {
+        "id": "u09",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "u15",
+        "label": "scam",
+        "level": "low"
+      },
+      {
+        "id": "v16",
+        "label": "legit",
+        "level": "medium"
+      }
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "refund_trap",
+    "title": { "en": "The surprise refund", "hi": "अचानक आया रिफंड" },
+    "blurb": { "en": "A message promises a refund and asks you to approve something.", "hi": "एक संदेश रिफंड का वादा करके कुछ मंज़ूर करने को कहता है।" },
+    "steps": [
+      {
+        "message": { "en": "Paytm Support: Your order refund of Rs 3,200 is pending. A collect request has been sent to your UPI app. Approve it to receive the amount today.", "hi": "पेटीएम सपोर्ट: आपके ऑर्डर का 3,200 रुपये का रिफंड बाकी है। आपके यूपीआई ऐप में कलेक्ट रिक्वेस्ट भेजी गई है। आज रकम पाने के लिए उसे मंज़ूर करें।" },
+        "choices": [
+          { "text": { "en": "Approve the request and enter my UPI PIN", "hi": "रिक्वेस्ट मंज़ूर करके अपना यूपीआई पिन डालूं" }, "safe": false, "feedback": { "en": "Approving a collect request and entering your PIN sends money OUT of your account. Money coming in never needs your PIN.", "hi": "कलेक्ट रिक्वेस्ट मंज़ूर करके पिन डालने से आपके खाते से पैसे बाहर जाते हैं। आने वाले पैसों के लिए पिन कभी नहीं लगता।" } },
+          { "text": { "en": "Ignore the request and check the refund in the shopping app itself", "hi": "रिक्वेस्ट को अनदेखा करूं और रिफंड शॉपिंग ऐप में ही देखूं" }, "safe": true, "feedback": { "en": "Right. Real refunds are visible in the app where you ordered and are credited without any action from you.", "hi": "सही। असली रिफंड उसी ऐप में दिखता है जहां ऑर्डर किया था और आपके कुछ किए बिना जमा हो जाता है।" } },
+          { "text": { "en": "Reply to ask them to confirm the refund", "hi": "जवाब देकर उनसे रिफंड की पुष्टि मांगूं" }, "safe": false, "feedback": { "en": "Replying tells the sender your number is active and invites more pressure. Check inside the official app instead.", "hi": "जवाब देने से भेजने वाले को पता चलता है कि आपका नंबर चालू है और दबाव बढ़ता है। इसके बजाय आधिकारिक ऐप में जांचें।" } }
+        ]
+      },
+      {
+        "message": { "en": "You ignore it. A new message arrives: \"Last reminder. Refund expires in 30 minutes. Share the 6-digit code we just sent so we can release it.\"", "hi": "आपने अनदेखा किया। नया संदेश आता है: \"आखिरी याद दिलाना। रिफंड 30 मिनट में खत्म होगा। रिलीज़ के लिए अभी भेजा 6 अंकों का कोड बताइए।\"" },
+        "choices": [
+          { "text": { "en": "Share the code quickly so I do not lose the money", "hi": "पैसे न खोने के लिए कोड जल्दी बता दूं" }, "safe": false, "feedback": { "en": "That code is an OTP. Whoever has it can approve a payment from your account. The deadline is there to rush you.", "hi": "वह कोड ओटीपी है। जिसके पास होगा वह आपके खाते से भुगतान मंज़ूर कर सकता है। समय-सीमा आपको जल्दी में डालने के लिए है।" } },
+          { "text": { "en": "Do not share it, block the sender and report it", "hi": "कोड न बताऊं, भेजने वाले को ब्लॉक करूं और शिकायत करूं" }, "safe": true, "feedback": { "en": "Correct. A code you did not ask for, plus a deadline, is a classic sign. Report to 1930 or cybercrime.gov.in.", "hi": "सही। बिना मांगा कोड और समय-सीमा ठगी की पुरानी पहचान है। 1930 या cybercrime.gov.in पर शिकायत करें।" } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kyc_link",
+    "title": { "en": "KYC pending", "hi": "केवाईसी बाकी है" },
+    "blurb": { "en": "A bank-looking message says your account will be blocked.", "hi": "बैंक जैसा दिखता संदेश कहता है कि खाता बंद होगा।" },
+    "steps": [
+      {
+        "message": { "en": "HDFC Bank: Your KYC has expired. Account will be blocked within 24 hours. Update now: http://hdfc-kyc-secure.top/update", "hi": "एचडीएफसी बैंक: आपका केवाईसी समाप्त हो गया है। 24 घंटे में खाता बंद हो जाएगा। अभी अपडेट करें: http://hdfc-kyc-secure.top/update" },
+        "choices": [
+          { "text": { "en": "Tap the link and update quickly", "hi": "लिंक दबाकर जल्दी अपडेट करूं" }, "safe": false, "feedback": { "en": "The web address is not hdfcbank.com. It is built to look official. Banks do not ask you to finish KYC through a link in a text message.", "hi": "वेब पता hdfcbank.com नहीं है। इसे आधिकारिक दिखाने के लिए बनाया गया है। बैंक टेक्स्ट संदेश के लिंक से केवाईसी पूरी करने को नहीं कहते।" } },
+          { "text": { "en": "Open my bank's official app, or visit the branch, to check my KYC status", "hi": "अपने बैंक का आधिकारिक ऐप खोलूं या शाखा जाकर केवाईसी की स्थिति देखूं" }, "safe": true, "feedback": { "en": "Yes. Check through a channel you already trust, never the one the message gave you.", "hi": "हां। उसी माध्यम से जांचें जिस पर आपको पहले से भरोसा है, संदेश वाले माध्यम से नहीं।" } },
+          { "text": { "en": "Call the phone number in the message", "hi": "संदेश में दिए नंबर पर कॉल करूं" }, "safe": false, "feedback": { "en": "Numbers in a suspicious message usually reach the scammer. Use the number printed on your card or on the bank's official site.", "hi": "संदिग्ध संदेश का नंबर अक्सर ठग तक पहुंचता है। कार्ड पर छपा या बैंक की आधिकारिक साइट का नंबर इस्तेमाल करें।" } }
+        ]
+      },
+      {
+        "message": { "en": "You open the page anyway out of curiosity. It asks for your card number, expiry date and CVV \"to confirm identity\".", "hi": "जिज्ञासा में आपने पेज खोल लिया। वह \"पहचान की पुष्टि\" के लिए कार्ड नंबर, एक्सपायरी और सीवीवी मांगता है।" },
+        "choices": [
+          { "text": { "en": "Enter the details, it looks like my bank's page", "hi": "विवरण भर दूं, यह मेरे बैंक के पेज जैसा दिखता है" }, "safe": false, "feedback": { "en": "Copying a bank's look is easy. Your card number, expiry and CVV together are enough to make purchases in your name.", "hi": "बैंक जैसा रूप बनाना आसान है। कार्ड नंबर, एक्सपायरी और सीवीवी मिलकर आपके नाम से खरीदारी के लिए काफ़ी हैं।" } },
+          { "text": { "en": "Close the page and do not enter anything", "hi": "पेज बंद करूं और कुछ न भरूं" }, "safe": true, "feedback": { "en": "Good. If you already entered details, call your bank at once to block the card and call 1930.", "hi": "अच्छा। अगर विवरण भर दिए हैं तो तुरंत बैंक को कॉल करके कार्ड बंद करवाएं और 1930 पर कॉल करें।" } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "new_number",
+    "title": { "en": "\"Mum, this is my new number\"", "hi": "\"मम्मी, यह मेरा नया नंबर है\"" },
+    "blurb": { "en": "A message from an unknown number claims to be your child.", "hi": "अनजान नंबर से संदेश खुद को आपका बच्चा बताता है।" },
+    "steps": [
+      {
+        "message": { "en": "Hi Mum, my phone fell in water so this is my new number. Please save it. I need to pay my fees today but my bank app is not working. Can you send Rs 18,000 to this account? Will explain later.", "hi": "हाय मम्मी, मेरा फ़ोन पानी में गिर गया इसलिए यह मेरा नया नंबर है। सेव कर लेना। आज फ़ीस भरनी है पर बैंक ऐप नहीं चल रहा। क्या आप इस खाते में 18,000 रुपये भेज सकती हैं? बाद में बताऊंगा।" },
+        "choices": [
+          { "text": { "en": "Send the money now, it is my child", "hi": "बच्चे के लिए तुरंत पैसे भेज दूं" }, "safe": false, "feedback": { "en": "You cannot know it is your child. Scammers copy this script on purpose: new number, broken phone, urgent money, \"explain later\".", "hi": "आप पक्का नहीं जान सकते कि वह आपका बच्चा है। ठग यही पटकथा जानबूझकर दोहराते हैं: नया नंबर, टूटा फ़ोन, तुरंत पैसे, \"बाद में बताऊंगा\"।" } },
+          { "text": { "en": "Call my child on the old number, or ask another family member", "hi": "बच्चे को पुराने नंबर पर कॉल करूं या परिवार के किसी और से पूछूं" }, "safe": true, "feedback": { "en": "Exactly. Confirm through a number you already trust before sending any money.", "hi": "बिल्कुल। पैसे भेजने से पहले उस नंबर से पुष्टि करें जिस पर आपको पहले से भरोसा है।" } },
+          { "text": { "en": "Ask a personal question over chat first", "hi": "पहले चैट पर कोई निजी सवाल पूछूं" }, "safe": false, "feedback": { "en": "Better than nothing, but the sender can still guess or look up answers. A call on the old number is stronger.", "hi": "कुछ न करने से बेहतर है, पर भेजने वाला जवाब अंदाज़े या खोज से दे सकता है। पुराने नंबर पर कॉल ज़्यादा भरोसेमंद है।" } }
+        ]
+      }
+    ]
+  }
+]
